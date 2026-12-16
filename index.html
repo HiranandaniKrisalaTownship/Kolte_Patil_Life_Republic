@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kolte-Patil Developers Pune | Life Republic Township Microsite</title>
+    <title>Kolte-Patil &amp; Krisala | Life Republic Township Pune</title>
+    <!-- Krisala Browser Tab Favicon -->
+    <!-- Kolte-Patil Browser Tab Logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 198'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFE600'/%3E%3Cstop offset='52%25' stop-color='%23FFB800'/%3E%3Cstop offset='100%25' stop-color='%23EA580C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='260' height='198' rx='32' fill='%23FFFFFF'/%3E%3Cpath d='M66 132A64 64 0 1 1 194 132' fill='none' stroke='%23111827' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='130' cy='82' r='57' fill='url(%23g)' stroke='%23111827' stroke-width='3'/%3E%3Cellipse cx='141' cy='94' rx='26' ry='12' fill='%231F2937'/%3E%3Cpath d='M108 95Q141 105 173 95Q168 118 141 120Q114 118 108 95Z' fill='%23D97706' stroke='%23111827' stroke-width='2.5'/%3E%3Cpath d='M88 100C86 84 95 69 107 64C108 56 114 52 120 54L126 52L122 58C125 65 123 76 117 86C113 94 103 101 88 100Z' fill='%23FDE047' stroke='%23111827' stroke-width='2.5'/%3E%3Crect x='14' y='130' width='232' height='42' rx='8' fill='%23FFFFFF' stroke='%23111827' stroke-width='4.5'/%3E%3Ctext x='72' y='158' text-anchor='middle' fill='%23111827' font-family='Georgia,serif' font-weight='700' font-size='22' letter-spacing='1.5'%3EKOLTE%3C/text%3E%3Ccircle cx='130' cy='151' r='5' fill='%23111827'/%3E%3Ctext x='188' y='158' text-anchor='middle' fill='%23111827' font-family='Georgia,serif' font-weight='700' font-size='22' letter-spacing='1.5'%3EPATIL%3C/text%3E%3C/svg%3E">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -52,6 +56,21 @@
             -webkit-backface-visibility: hidden;
         }
 
+        /* Gentle Floor Plan Blur (Softly visible preview, unlocks on click) */
+        .floorplan-locked-img {
+            filter: blur(4px) brightness(0.95);
+            -webkit-filter: blur(4px) brightness(0.95);
+            transform: scale(1.06);
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: none;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        .plan-card:hover .floorplan-locked-img {
+            filter: blur(3px) brightness(0.97);
+            -webkit-filter: blur(3px) brightness(0.97);
+        }
+
         /* Continuous Cinematic Ken Burns Zoom */
         @keyframes kenBurnsLuxury {
             0% { transform: scale(1.0) translate3d(0, 0, 0); }
@@ -74,7 +93,7 @@
         .hero-anim-3 { animation: slideUpHero 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
         .hero-anim-4 { animation: slideUpHero 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both; }
 
-        /* Repeatable Scroll-Reveal Sections (Re-triggers every time you scroll up or down) */
+        /* Repeatable Scroll-Reveal Sections */
         .reveal-section {
             opacity: 0;
             transform: translateY(34px);
@@ -153,7 +172,7 @@
         }
     </style>
 </head>
-<body class="bg-ivory-50 text-espresso-900 font-sans antialiased selection:bg-champagne-400 selection:text-white overflow-x-hidden pb-16 sm:pb-24">
+<body >
 
     <!-- Top Animated Champagne Progress Line -->
     <div class="fixed top-0 inset-x-0 h-[3px] z-50 bg-transparent pointer-events-none">
@@ -208,6 +227,7 @@
 
                 <nav id="headerNavLinks" class="hidden lg:flex items-center gap-7 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90 transition-colors">
                     <a href="#overview" class="hover:text-champagne-400 transition-colors">Overview</a>
+                    <a href="#about-section" class="hover:text-champagne-400 transition-colors">About</a>
                     <a href="#top-view" class="hover:text-champagne-400 transition-colors">Top View</a>
                     <a href="#floorplan" class="hover:text-champagne-400 transition-colors">Floorplan</a>
                     <a href="#pricing" class="hover:text-champagne-400 transition-colors">Pricing</a>
@@ -232,8 +252,9 @@
         <div id="mobileNavDrawer" class="hidden lg:hidden px-4 pb-4 pt-1.5 bg-ivory-50/98 backdrop-blur-lg border-t border-ivory-200 shadow-2xl">
             <div class="mobile-drawer-open bg-ivory-100/80 border border-ivory-200 rounded-3xl py-5 px-5 flex flex-col items-center space-y-3 text-xs font-bold uppercase tracking-[0.2em] text-espresso-900">
                 <a href="#overview" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">Overview</a>
-                <a href="#top-view" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">Top View</a>
                 <a href="#floorplan" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">Floorplan</a>
+                <a href="#about-section" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">About</a>
+                <a href="#top-view" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">Top View</a>
                 <a href="#pricing" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">Pricing</a>
                 <a href="#gallery" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">Gallery</a>
                 <a href="#location" onclick="toggleMobileNav()" class="hover:text-champagne-600 py-0.5">Location</a>
@@ -248,19 +269,7 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- 2. DESKTOP RIGHT-EDGE VERTICAL QUICK TABS                             -->
-    <!-- ===================================================================== -->
-    <div class="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 flex-col shadow-2xl rounded-l-xl overflow-hidden border border-r-0 border-champagne-300/40">
-        <button onclick="openEnquiryModal('Priority Enquiry & Life Republic E-Brochure')" class="bg-champagne-400 hover:bg-champagne-500 text-espresso-950 py-5 px-2.5 text-[10px] font-extrabold uppercase tracking-[0.2em] cursor-pointer transition-colors" style="writing-mode: vertical-rl; transform: rotate(180deg);">
-            Enquire Now
-        </button>
-        <a href="tel:+918888825174" class="bg-espresso-950 hover:bg-espresso-800 text-white py-5 px-2.5 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-1.5 transition-colors" style="writing-mode: vertical-rl; transform: rotate(180deg);">
-            <span>Call Now</span>
-        </a>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 3. DUAL-MODE HERO SECTION (FULL MOBILE + FULL-BLEED DESKTOP HERO)     -->
+    <!-- 2. DUAL-MODE HERO SECTION (FULL MOBILE + FULL-BLEED DESKTOP HERO)     -->
     <!-- ===================================================================== -->
     <section id="overview" class="pt-16 lg:pt-0">
 
@@ -290,7 +299,7 @@
                 </div>
             </div>
 
-            <!-- Mobile Display Serif Title & Subtitle (Fixed as Kolte-Patil Life Republic for every image) -->
+            <!-- Mobile Display Serif Title & Subtitle -->
             <div class="hero-anim-2 space-y-1.5 pt-1">
                 <h1 id="mobileHeroTitle" class="font-serif text-4xl font-semibold text-espresso-900 leading-tight">
                     Kolte-Patil Life Republic
@@ -377,245 +386,297 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 4. EDITORIAL SPLIT "ABOUT LIFE REPUBLIC"                              -->
+    <!-- RESPONSIVE ORDERED WRAPPER:                                           -->
+    <!--   - Mobile (< lg): Floor Plan (order-1) -> About (order-2) -> Top View (order-3) -->
+    <!--   - Desktop (>= lg): About (lg:order-1) -> Top View (lg:order-2) -> Floor Plan (lg:order-3) -->
     <!-- ===================================================================== -->
-    <section class="reveal-section py-7 sm:py-24 bg-ivory-50 border-y border-ivory-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-8 space-y-7 sm:space-y-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-12 items-center">
-                <div class="lg:col-span-6 grid grid-cols-12 gap-2 sm:gap-4 items-center">
-                    <div class="col-span-6 relative rounded-xl sm:rounded-3xl overflow-hidden shadow-md h-36 sm:h-96 border border-ivory-200 group">
-                        <img src="LR Balcony Look.png" data-local="LR Balcony Look"
-                             alt="Life Republic Balcony View" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <span class="absolute bottom-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-espresso-950/85 backdrop-blur-md text-white text-[7.5px] sm:text-[9px] font-bold uppercase tracking-[0.14em]">
-                            Fully Ventilated
-                        </span>
+    <div class="flex flex-col">
+
+        <!-- ================================================================= -->
+        <!-- 4. EDITORIAL SPLIT "ABOUT LIFE REPUBLIC" (TEXT FIRST ON MOBILE)   -->
+        <!-- ================================================================= -->
+        <section id="about-section" class="order-2 lg:order-1 reveal-section py-7 sm:py-24 bg-ivory-50 border-y border-ivory-200">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-8 space-y-7 sm:space-y-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 items-center">
+                    <div class="order-1 lg:order-2 lg:col-span-6 space-y-2.5 sm:space-y-5">
+                        <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-600 flex items-center gap-2">
+                            <span class="w-4 sm:w-6 h-[1px] bg-champagne-500"></span>
+                            <span>Where Nature Meets Design</span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
+                            About Life <span class="italic font-normal text-champagne-600">Republic</span>
+                        </h2>
+                        <p class="text-[11.5px] sm:text-[15px] text-espresso-800/80 leading-relaxed">
+                            Spread across <strong>400+ lush acres</strong> in Marunji–Hinjawadi, <strong>Life Republic by Kolte-Patil</strong> is Pune’s flagship integrated township bringing together nature-inspired surroundings, contemporary architecture, and spacious community living across <strong>Canvas, Atmos, Qrious &amp; Duet</strong>.
+                        </p>
+                        <p class="hidden sm:block text-[15px] text-espresso-800/80 leading-relaxed">
+                            Designed for modern family lifestyles, Life Republic offers cross-ventilated residences with expansive sun-decks, operational <strong>Anisha Global CBSE School</strong>, a <strong>3.5-acre Central Urban Park</strong>, and senior-friendly anti-skid bath specifications—just 5 minutes from Hinjawadi IT Park.
+                        </p>
+
+                        <div class="grid grid-cols-4 gap-1.5 sm:gap-4 pt-2 border-t border-ivory-200">
+                            <div>
+                                <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600"><span class="stat-counter" data-target="400">400</span>+</div>
+                                <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Acres</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600"><span class="stat-counter" data-target="50">50</span>+</div>
+                                <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Amenities</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600"><span class="stat-counter" data-target="70">70</span>%+</div>
+                                <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Greens</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600">₹ 79 L*</div>
+                                <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Onwards</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-0.5">
+                            <button onclick="openEnquiryModal('Contact Pune Advisory Desk – Life Republic')" class="btn-shimmer px-5 py-2 sm:px-7 sm:py-3 rounded-full bg-champagne-400 hover:bg-champagne-500 text-espresso-950 font-bold text-[9.5px] sm:text-[11px] uppercase tracking-[0.16em] cursor-pointer shadow-sm transition-all">
+                                Contact Us
+                            </button>
+                        </div>
                     </div>
-                    <div class="col-span-6 relative rounded-xl sm:rounded-3xl overflow-hidden shadow-md h-36 sm:h-96 mt-3 sm:mt-8 border border-ivory-200 group">
-                        <img src="LR Swimming Pool.png" data-local="LR Swimming Pool"
-                             alt="Life Republic Swimming Pool and Towers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <span class="absolute bottom-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-espresso-950/85 backdrop-blur-md text-white text-[7.5px] sm:text-[9px] font-bold uppercase tracking-[0.14em]">
-                            Podium View
-                        </span>
+
+                    <div class="order-2 lg:order-1 lg:col-span-6 grid grid-cols-12 gap-2.5 sm:gap-4 items-center">
+                        <div class="col-span-6 relative rounded-xl sm:rounded-3xl overflow-hidden shadow-md h-40 sm:h-96 border border-ivory-200 group">
+                            <img src="LR Balcony Look.png" data-local="LR Balcony Look"
+                                 alt="Life Republic Balcony View" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-espresso-950/85 backdrop-blur-md text-white text-[7.5px] sm:text-[9px] font-bold uppercase tracking-[0.14em]">
+                                Fully Ventilated
+                            </span>
+                        </div>
+                        <div class="col-span-6 relative rounded-xl sm:rounded-3xl overflow-hidden shadow-md h-40 sm:h-96 mt-3 sm:mt-8 border border-ivory-200 group">
+                            <img src="LR Swimming Pool.png" data-local="LR Swimming Pool"
+                                 alt="Life Republic Swimming Pool and Towers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-espresso-950/85 backdrop-blur-md text-white text-[7.5px] sm:text-[9px] font-bold uppercase tracking-[0.14em]">
+                                Podium View
+                            </span>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="lg:col-span-6 space-y-2.5 sm:space-y-5">
-                    <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-600 flex items-center gap-2">
-                        <span class="w-4 sm:w-6 h-[1px] bg-champagne-500"></span>
-                        <span>Where Nature Meets Design</span>
+        <!-- ================================================================= -->
+        <!-- 5. ABOUT LIFE REPUBLIC TOP VIEW (TEXT FIRST ON MOBILE)            -->
+        <!-- ================================================================= -->
+        <section id="top-view" class="order-3 lg:order-2 reveal-section py-7 sm:py-24 bg-ivory-100/70 border-b border-ivory-200">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 items-center">
+                    <div class="order-1 lg:order-1 lg:col-span-5 space-y-3 sm:space-y-5">
+                        <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-600 flex items-center gap-2">
+                            <span class="w-4 sm:w-6 h-[1px] bg-champagne-500"></span>
+                            <span>400+ Acre Masterplan</span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
+                            Life Republic <span class="italic font-normal text-champagne-600">Top View</span>
+                        </h2>
+                        <p class="text-[11.5px] sm:text-[15px] text-espresso-800/80 leading-relaxed">
+                            Seen from above, <strong>Life Republic’s 400+ acre masterplan</strong> reveals a self-sustained urban ecosystem anchored by a <strong>150-ft wide landscaped spine boulevard</strong>, central botanical roundabout, dedicated residential sectors, and over <strong>70% open green cover</strong>.
+                        </p>
+                        <ul class="space-y-2 text-[11px] sm:text-sm text-espresso-900 font-medium">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-champagne-600"></i>
+                                <span>Wide tree-lined internal avenues &amp; central water plaza</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-champagne-600"></i>
+                                <span>Walk-to-school access with Anisha Global CBSE School</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-champagne-600"></i>
+                                <span>3.5-Acre Central Urban Park, sports arenas &amp; high-street retail</span>
+                            </li>
+                        </ul>
+                        <div class="pt-1 flex flex-wrap gap-2.5">
+                            <button onclick="openLightbox('Life-Republic.png', 'Life Republic Top View – 400+ Acre Masterplan & Boulevard Roundabout, Hinjawadi')" class="px-5 py-2 sm:px-6 sm:py-3 rounded-full bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-[9.5px] sm:text-[11px] uppercase tracking-[0.15em] cursor-pointer transition-all">
+                                View Full Aerial Photo
+                            </button>
+                            <button onclick="openEnquiryModal('Request 400-Acre Life Republic Master Layout PDF')" class="btn-shimmer px-5 py-2 sm:px-6 sm:py-3 rounded-full bg-champagne-400 hover:bg-champagne-500 text-espresso-950 font-extrabold text-[9.5px] sm:text-[11px] uppercase tracking-[0.15em] cursor-pointer transition-all">
+                                Get Master Layout
+                            </button>
+                        </div>
                     </div>
-                    <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
-                        About Life <span class="italic font-normal text-champagne-600">Republic</span>
+
+                    <div class="order-2 lg:order-2 lg:col-span-7">
+                        <div onclick="openLightbox('Life-Republic.png', 'Life Republic Top View – 400+ Acre Masterplan & Boulevard Roundabout, Hinjawadi')"
+                             class="group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-ivory-200 h-[210px] sm:h-[420px] cursor-pointer bg-espresso-950">
+                            <img src="Life-Republic.png" data-local="Life-Republic"
+                                 alt="Life Republic Top View Aerial Masterplan"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-espresso-950/85 to-transparent"></div>
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 backdrop-blur-md text-espresso-900 flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-90 group-hover:scale-110 transition-transform shadow-lg">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </div>
+                            <div class="absolute bottom-3 left-4 sm:bottom-5 sm:left-6 text-white">
+                                <span class="block text-[8.5px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-champagne-300">Aerial Perspective &bull; Hinjawadi</span>
+                                <span class="font-serif text-base sm:text-2xl font-semibold">400+ Acre Township Boulevard &amp; Sectors</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. SOFT-BLUR FLOOR PLAN SECTION                                   -->
+        <!-- ================================================================= -->
+        <section id="floorplan" class="order-1 lg:order-3 reveal-section py-7 sm:py-24 bg-ivory-50 border-b border-ivory-200">
+            <div class="max-w-7xl mx-auto px-3.5 sm:px-8">
+                <div class="text-center">
+                    <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-600">Designed For Space &amp; Comfort</div>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 mt-0.5">
+                        Life Republic <span class="italic font-normal text-champagne-600">Floor Plan</span>
                     </h2>
-                    <p class="text-[11.5px] sm:text-[15px] text-espresso-800/80 leading-relaxed">
-                        Spread across <strong>400+ lush acres</strong> in Marunji–Hinjawadi, <strong>Life Republic by Kolte-Patil</strong> is Pune’s flagship integrated township bringing together nature-inspired surroundings, contemporary architecture, and spacious community living across <strong>Canvas, Atmos, Qrious &amp; Duet</strong>.
+                    <p class="text-[10.5px] sm:text-sm text-espresso-800/70 mt-1">
+                        Click on any floor plan below to unlock and receive the full RERA dimension sheet.
                     </p>
-                    <p class="hidden sm:block text-[15px] text-espresso-800/80 leading-relaxed">
-                        Designed for modern family lifestyles, Life Republic offers cross-ventilated residences with expansive sun-decks, operational <strong>Anisha Global CBSE School</strong>, a <strong>3.5-acre Central Urban Park</strong>, and senior-friendly anti-skid bath specifications—just 5 minutes from Hinjawadi IT Park.
-                    </p>
+                </div>
 
-                    <div class="grid grid-cols-4 gap-1.5 sm:gap-4 pt-2 border-t border-ivory-200">
-                        <div>
-                            <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600"><span class="stat-counter" data-target="400">400</span>+</div>
-                            <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Acres</div>
+                <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 mt-4 sm:mt-9">
+                    <button type="button" onclick="selectFloorTab('all', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border-2 border-champagne-500 bg-ivory-100 text-espresso-900 text-center cursor-pointer transition-all">
+                        <span class="block text-[10px] sm:text-xs font-bold">All</span>
+                        <span class="hidden sm:block text-[10px] text-champagne-700 font-medium">745 – 1,680 Sq.Ft.</span>
+                    </button>
+                    <button type="button" onclick="selectFloorTab('2bhk', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
+                        <span class="block text-[10px] sm:text-xs font-bold">2 BHK</span>
+                        <span class="hidden sm:block text-[10px] text-espresso-800/65">745 – 810 Sq.Ft.</span>
+                    </button>
+                    <button type="button" onclick="selectFloorTab('3bhk', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
+                        <span class="block text-[10px] sm:text-xs font-bold">3 BHK</span>
+                        <span class="hidden sm:block text-[10px] text-espresso-800/65">1,020 – 1,140 Sq.Ft.</span>
+                    </button>
+                    <button type="button" onclick="selectFloorTab('canvas', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
+                        <span class="block text-[10px] sm:text-xs font-bold">Canvas</span>
+                        <span class="hidden sm:block text-[10px] text-espresso-800/65">1,240 – 1,680 Sq.Ft.</span>
+                    </button>
+                    <button type="button" onclick="selectFloorTab('topview', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
+                        <span class="block text-[10px] sm:text-xs font-bold">Top View</span>
+                        <span class="hidden sm:block text-[10px] text-espresso-800/65">400+ Acre Layout</span>
+                    </button>
+                </div>
+
+                <div id="floorPlanGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 mt-4 sm:mt-10">
+                    <div data-plan-cat="2bhk"
+                         onclick="openFloorPlanPopup('Unlock 2 BHK Smart Floor Plan', 'This 2 BHK Smart floor plan is protected. Enter your details below to unlock & download the full RERA dimension layout.')"
+                         class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group cursor-pointer">
+                        <div oncontextmenu="return false" class="relative h-28 sm:h-48 bg-ivory-100 overflow-hidden flex items-center justify-center">
+                            <img src="LR-2BHK-Plan.png" data-local="LR-2BHK-Plan" draggable="false"
+                                 alt="2 BHK Floor Plan" class="floorplan-locked-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-espresso-950/15 flex flex-col items-center justify-center p-2 text-center">
+                                <!-- <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-espresso-950/80 border border-champagne-400/60 text-champagne-300 flex items-center justify-center text-[11px] sm:text-xs shadow-md mb-1">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 text-espresso-950 font-extrabold text-[8px] sm:text-[10px] uppercase tracking-wider shadow">
+                                    Click to View Plan
+                                </span> -->
+                            </div>
                         </div>
-                        <div>
-                            <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600"><span class="stat-counter" data-target="50">50</span>+</div>
-                            <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Amenities</div>
-                        </div>
-                        <div>
-                            <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600"><span class="stat-counter" data-target="70">70</span>%+</div>
-                            <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Greens</div>
-                        </div>
-                        <div>
-                            <div class="font-serif text-lg sm:text-3xl font-bold text-champagne-600">₹ 79 L*</div>
-                            <div class="text-[8.5px] sm:text-[10px] font-semibold text-espresso-800/70">Onwards</div>
+                        <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Atmos &amp; Duet &bull; 2 BHK</span>
+                                <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">2 BHK Smart</h3>
+                                <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">745 – 810 Sq.Ft.</p>
+                            </div>
+                            <button type="button" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 group-hover:bg-champagne-400 group-hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
+                                Unlock Plan
+                            </button>
                         </div>
                     </div>
 
-                    <div class="pt-0.5">
-                        <button onclick="openEnquiryModal('Contact Pune Advisory Desk – Life Republic')" class="btn-shimmer px-5 py-2 sm:px-7 sm:py-3 rounded-full bg-champagne-400 hover:bg-champagne-500 text-espresso-950 font-bold text-[9.5px] sm:text-[11px] uppercase tracking-[0.16em] cursor-pointer shadow-sm transition-all">
-                            Contact Us
-                        </button>
+                    <div data-plan-cat="3bhk"
+                         onclick="openFloorPlanPopup('Unlock 3 BHK Comfort Floor Plan', 'This 3 BHK Comfort floor plan is protected. Enter your details below to unlock & download the full RERA dimension layout.')"
+                         class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group cursor-pointer">
+                        <div oncontextmenu="return false" class="relative h-28 sm:h-48 bg-ivory-100 overflow-hidden flex items-center justify-center">
+                            <img src="LR-3BHK-Plan.png" data-local="LR-3BHK-Plan" draggable="false"
+                                 alt="3 BHK Comfort Floor Plan" class="floorplan-locked-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-espresso-950/15 flex flex-col items-center justify-center p-2 text-center">
+                                <!-- <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-espresso-950/80 border border-champagne-400/60 text-champagne-300 flex items-center justify-center text-[11px] sm:text-xs shadow-md mb-1">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 text-espresso-950 font-extrabold text-[8px] sm:text-[10px] uppercase tracking-wider shadow">
+                                    Click to View Plan
+                                </span> -->
+                            </div>
+                        </div>
+                        <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Life Republic &bull; 3 BHK</span>
+                                <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">3 BHK Comfort</h3>
+                                <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">1,020 – 1,140 Sq.Ft.</p>
+                            </div>
+                            <button type="button" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 group-hover:bg-champagne-400 group-hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
+                                Unlock Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div data-plan-cat="canvas 3bhk"
+                         onclick="openFloorPlanPopup('Unlock Life Republic Canvas Floor Plan', 'This Canvas 3 & 4 BHK floor plan is protected. Enter your details below to unlock & download the full RERA dimension layout.')"
+                         class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group cursor-pointer">
+                        <div oncontextmenu="return false" class="relative h-28 sm:h-48 bg-ivory-100 overflow-hidden flex items-center justify-center">
+                            <img src="LR-Canvas.png" data-local="LR-Canvas" draggable="false"
+                                 alt="Canvas Floor Plan" class="floorplan-locked-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-espresso-950/15 flex flex-col items-center justify-center p-2 text-center">
+                                <!-- <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-espresso-950/80 border border-champagne-400/60 text-champagne-300 flex items-center justify-center text-[11px] sm:text-xs shadow-md mb-1">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 text-espresso-950 font-extrabold text-[8px] sm:text-[10px] uppercase tracking-wider shadow">
+                                    Click to View Plan
+                                </span> -->
+                            </div>
+                        </div>
+                        <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Canvas</span>
+                                <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">Canvas View</h3>
+                                <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">1,240 – 1,680 Sq.Ft.</p>
+                            </div>
+                            <button type="button" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 group-hover:bg-champagne-400 group-hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
+                                Unlock Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div data-plan-cat="topview"
+                         onclick="openFloorPlanPopup('Unlock Life Republic 400-Acre Master Plan', 'The full 400-acre township masterplan layout is protected. Enter your details below to unlock & download the high-resolution master plan.')"
+                         class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group cursor-pointer">
+                        <div oncontextmenu="return false" class="relative h-28 sm:h-48 bg-ivory-100 overflow-hidden flex items-center justify-center">
+                            <img src="Life-Republic.png" data-local="Life-Republic" draggable="false"
+                                 alt="Life Republic Top View Master Plan" class="floorplan-locked-img w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-espresso-950/15 flex flex-col items-center justify-center p-2 text-center">
+                                <!-- <span class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-espresso-950/80 border border-champagne-400/60 text-champagne-300 flex items-center justify-center text-[11px] sm:text-xs shadow-md mb-1">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-white/95 text-espresso-950 font-extrabold text-[8px] sm:text-[10px] uppercase tracking-wider shadow">
+                                    Click to View Plan
+                                </span> -->
+                            </div>
+                        </div>
+                        <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Masterplan</span>
+                                <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">Life Republic Top View</h3>
+                                <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">400+ Acre Township</p>
+                            </div>
+                            <button type="button" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 group-hover:bg-champagne-400 group-hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
+                                Unlock Master Plan
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===================================================================== -->
-    <!-- 5. ABOUT LIFE REPUBLIC TOP VIEW (400+ ACRE AERIAL MASTERPLAN)         -->
-    <!-- ===================================================================== -->
-    <section id="top-view" class="reveal-section py-7 sm:py-24 bg-ivory-100/70 border-b border-ivory-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-12 items-center">
-                <div class="lg:col-span-5 space-y-3 sm:space-y-5 order-2 lg:order-1">
-                    <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-600 flex items-center gap-2">
-                        <span class="w-4 sm:w-6 h-[1px] bg-champagne-500"></span>
-                        <span>400+ Acre Masterplan</span>
-                    </div>
-                    <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
-                        Life Republic <span class="italic font-normal text-champagne-600">Top View</span>
-                    </h2>
-                    <p class="text-[11.5px] sm:text-[15px] text-espresso-800/80 leading-relaxed">
-                        Seen from above, <strong>Life Republic’s 400+ acre masterplan</strong> reveals a self-sustained urban ecosystem anchored by a <strong>150-ft wide landscaped spine boulevard</strong>, central botanical roundabout, dedicated residential sectors, and over <strong>70% open green cover</strong>.
-                    </p>
-                    <ul class="space-y-2 text-[11px] sm:text-sm text-espresso-900 font-medium">
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-check text-champagne-600"></i>
-                            <span>Wide tree-lined internal avenues &amp; central water plaza</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-check text-champagne-600"></i>
-                            <span>Walk-to-school access with Anisha Global CBSE School</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-check text-champagne-600"></i>
-                            <span>3.5-Acre Central Urban Park, sports arenas &amp; high-street retail</span>
-                        </li>
-                    </ul>
-                    <div class="pt-1 flex flex-wrap gap-2.5">
-                        <button onclick="openLightbox('Life-Republic.png', 'Life Republic Top View – 400+ Acre Masterplan & Boulevard Roundabout, Hinjawadi')" class="px-5 py-2 sm:px-6 sm:py-3 rounded-full bg-espresso-950 hover:bg-espresso-800 text-white font-bold text-[9.5px] sm:text-[11px] uppercase tracking-[0.15em] cursor-pointer transition-all">
-                            View Full Aerial Photo
-                        </button>
-                        <button onclick="openEnquiryModal('Request 400-Acre Life Republic Master Layout PDF')" class="btn-shimmer px-5 py-2 sm:px-6 sm:py-3 rounded-full bg-champagne-400 hover:bg-champagne-500 text-espresso-950 font-extrabold text-[9.5px] sm:text-[11px] uppercase tracking-[0.15em] cursor-pointer transition-all">
-                            Get Master Layout
-                        </button>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 order-1 lg:order-2">
-                    <div onclick="openLightbox('Life-Republic.png', 'Life Republic Top View – 400+ Acre Masterplan & Boulevard Roundabout, Hinjawadi')"
-                         class="group relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-ivory-200 h-[210px] sm:h-[420px] cursor-pointer bg-espresso-950">
-                        <img src="Life-Republic.png" data-local="Life-Republic"
-                             alt="Life Republic Top View Aerial Masterplan"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-t from-espresso-950/85 to-transparent"></div>
-                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 backdrop-blur-md text-espresso-900 flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-90 group-hover:scale-110 transition-transform shadow-lg">
-                            <i class="fa-solid fa-magnifying-glass-plus"></i>
-                        </div>
-                        <div class="absolute bottom-3 left-4 sm:bottom-5 sm:left-6 text-white">
-                            <span class="block text-[8.5px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-champagne-300">Aerial Perspective &bull; Hinjawadi</span>
-                            <span class="font-serif text-base sm:text-2xl font-semibold">400+ Acre Township Boulevard &amp; Sectors</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 6. FLOOR PLAN SECTION (WITH WORKING SORT/FILTER)                      -->
-    <!-- ===================================================================== -->
-    <section id="floorplan" class="reveal-section py-7 sm:py-24 bg-ivory-50 border-b border-ivory-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-8">
-            <div class="text-center">
-                <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-600">Designed For Space &amp; Comfort</div>
-                <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 mt-0.5">
-                    Life Republic <span class="italic font-normal text-champagne-600">Floor Plan</span>
-                </h2>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 mt-4 sm:mt-9">
-                <button type="button" onclick="selectFloorTab('all', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border-2 border-champagne-500 bg-ivory-100 text-espresso-900 text-center cursor-pointer transition-all">
-                    <span class="block text-[10px] sm:text-xs font-bold">All</span>
-                    <span class="hidden sm:block text-[10px] text-champagne-700 font-medium">745 – 1,680 Sq.Ft.</span>
-                </button>
-                <button type="button" onclick="selectFloorTab('2bhk', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
-                    <span class="block text-[10px] sm:text-xs font-bold">2 BHK</span>
-                    <span class="hidden sm:block text-[10px] text-espresso-800/65">745 – 810 Sq.Ft.</span>
-                </button>
-                <button type="button" onclick="selectFloorTab('3bhk', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
-                    <span class="block text-[10px] sm:text-xs font-bold">3 BHK</span>
-                    <span class="hidden sm:block text-[10px] text-espresso-800/65">1,020 – 1,140 Sq.Ft.</span>
-                </button>
-                <button type="button" onclick="selectFloorTab('canvas', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
-                    <span class="block text-[10px] sm:text-xs font-bold">Canvas</span>
-                    <span class="hidden sm:block text-[10px] text-espresso-800/65">1,240 – 1,680 Sq.Ft.</span>
-                </button>
-                <button type="button" onclick="selectFloorTab('topview', this)" class="plan-pill px-3 py-1.5 sm:px-6 sm:py-3 rounded-full border border-ivory-300 bg-white hover:border-champagne-400 text-espresso-900 text-center cursor-pointer transition-all">
-                    <span class="block text-[10px] sm:text-xs font-bold">Top View</span>
-                    <span class="hidden sm:block text-[10px] text-espresso-800/65">400+ Acre Layout</span>
-                </button>
-            </div>
-
-            <div id="floorPlanGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 mt-4 sm:mt-10">
-                <div data-plan-cat="2bhk" class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group">
-                    <div onclick="openLightbox('LR-2BHK-Plan.png', 'Life Republic – 2 BHK Smart Residence 3D Floor Plan')" class="h-28 sm:h-48 bg-ivory-100 p-1.5 sm:p-2.5 overflow-hidden flex items-center justify-center cursor-pointer">
-                        <img src="LR-2BHK-Plan.png" data-local="LR-2BHK-Plan"
-                             alt="2 BHK Floor Plan" class="w-full h-full object-cover rounded-lg sm:rounded-xl group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Atmos &amp; Duet &bull; 2 BHK</span>
-                            <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">2 BHK Smart</h3>
-                            <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">745 – 810 Sq.Ft.</p>
-                        </div>
-                        <button onclick="openEnquiryModal('Request 2 BHK Unit Plan PDF (Life Republic Hinjawadi)')" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 hover:bg-champagne-400 hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
-                            Get Plan
-                        </button>
-                    </div>
-                </div>
-
-                <div data-plan-cat="3bhk" class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group">
-                    <div onclick="openLightbox('LR-3BHK-Plan.png', 'Life Republic – 3 BHK Comfort Suite 3D Floor Plan')" class="h-28 sm:h-48 bg-ivory-100 p-1.5 sm:p-2.5 overflow-hidden flex items-center justify-center cursor-pointer">
-                        <img src="LR-3BHK-Plan.png" data-local="LR-3BHK-Plan"
-                             alt="3 BHK Comfort Floor Plan" class="w-full h-full object-cover rounded-lg sm:rounded-xl group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Life Republic &bull; 3 BHK</span>
-                            <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">3 BHK Comfort</h3>
-                            <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">1,020 – 1,140 Sq.Ft.</p>
-                        </div>
-                        <button onclick="openEnquiryModal('Request 3 BHK Comfort Floor Plan PDF')" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 hover:bg-champagne-400 hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
-                            Get Plan
-                        </button>
-                    </div>
-                </div>
-
-                <div data-plan-cat="canvas 3bhk" class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group">
-                    <div onclick="openLightbox('LR-Canvas.png', 'Life Republic Canvas – Luxury 3 & 4 BHK Residences')" class="h-28 sm:h-48 bg-ivory-100 p-1.5 sm:p-2.5 overflow-hidden flex items-center justify-center cursor-pointer">
-                        <img src="LR-Canvas.png" data-local="LR-Canvas"
-                             alt="Life Republic Canvas" class="w-full h-full object-cover rounded-lg sm:rounded-xl group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Canvas</span>
-                            <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">Canvas View</h3>
-                            <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">1,240 – 1,680 Sq.Ft.</p>
-                        </div>
-                        <button onclick="openEnquiryModal('Request Life Republic Canvas Floor Plan PDF')" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 hover:bg-champagne-400 hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
-                            Get Plan
-                        </button>
-                    </div>
-                </div>
-
-                <div data-plan-cat="topview" class="plan-card stagger-item luxury-card bg-white rounded-xl sm:rounded-3xl overflow-hidden border border-ivory-200 flex flex-col group">
-                    <div onclick="openLightbox('Life-Republic.png', 'Life Republic Top View – 400+ Acre Integrated Township Masterplan')" class="h-28 sm:h-48 bg-ivory-100 p-1.5 sm:p-2.5 overflow-hidden flex items-center justify-center cursor-pointer">
-                        <img src="Life-Republic.png" data-local="Life-Republic"
-                             alt="Life Republic Top View" class="w-full h-full object-cover rounded-lg sm:rounded-xl group-hover:scale-105 transition-transform duration-500">
-                    </div>
-                    <div class="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-champagne-600">Masterplan</span>
-                            <h3 class="font-serif text-base sm:text-2xl font-bold text-espresso-900 mt-0.5 leading-tight">Life Republic Top View</h3>
-                            <p class="text-[10px] sm:text-[11px] text-espresso-800/70 mt-0.5">400+ Acre Township</p>
-                        </div>
-                        <button onclick="openEnquiryModal('Request 400-Acre Master Site Plan PDF')" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2.5 rounded-full border border-champagne-500 text-champagne-700 hover:bg-champagne-400 hover:text-espresso-950 font-bold text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors">
-                            Get Master Plan
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div><!-- End Responsive Ordered Wrapper -->
 
     <!-- ===================================================================== -->
     <!-- 7. LUXURY PRICING CARDS                                               -->
     <!-- ===================================================================== -->
     <section id="pricing" class="reveal-section py-7 sm:py-24 bg-ivory-100/70 border-b border-ivory-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-8">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-8">
             <div class="text-center max-w-2xl mx-auto">
                 <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-600">Value, Thoughtfully Crafted</div>
                 <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 mt-0.5">
@@ -667,7 +728,7 @@
     <!-- 8. LIFE REPUBLIC TOWNSHIP GALLERY                                      -->
     <!-- ===================================================================== -->
     <section id="gallery" class="reveal-section py-7 sm:py-24 bg-ivory-50 border-b border-ivory-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-8">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-8">
             <div class="text-center mb-4 sm:mb-10">
                 <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-600">400+ Acres of Masterplanned Living</span>
                 <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900 mt-0.5">
@@ -735,16 +796,16 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 9. CONNECTIVITY MATRIX & ORIGINAL GOOGLE MAP WITH CLICK POPUP         -->
+    <!-- 9. CONNECTIVITY MATRIX & GOOGLE MAP (CLICK OPENS ENQUIRY POPUP)       -->
     <!-- ===================================================================== -->
     <section id="location" class="reveal-section py-7 sm:py-24 bg-ivory-100/70 border-b border-ivory-200">
-        <div class="max-w-7xl mx-auto px-3 sm:px-8">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-8">
             <div class="text-center max-w-2xl mx-auto">
                 <h2 class="font-serif text-2xl sm:text-5xl font-semibold text-espresso-900">
                     Prime Pune <span class="italic font-normal text-champagne-600">Connectivity</span>
                 </h2>
                 <p class="text-[10.5px] sm:text-sm text-espresso-800/70 mt-0.5">
-                    Tap the map below to open full-screen Google Maps &amp; directions
+                    Click the map below to get exact Google Maps pin &amp; free site visit cab
                 </p>
             </div>
 
@@ -831,9 +892,9 @@
                     </div>
                 </div>
 
-                <!-- Original Google Maps Card with Click-to-Open Fullscreen Popup -->
+                <!-- Original Google Maps Card (Click Opens Enquiry Popup) -->
                 <div class="lg:col-span-4 lg:sticky lg:top-24 bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-ivory-200 shadow-md">
-                    <div onclick="openMapModal()" class="relative h-48 sm:h-80 bg-ivory-100 cursor-pointer group">
+                    <div onclick="openEnquiryModal('Get Exact Google Maps Pin & Free Site Visit Cab')" class="relative h-48 sm:h-80 bg-ivory-100 cursor-pointer group">
                         <iframe
                             title="Kolte-Patil Life Republic Marunji Hinjawadi Google Map"
                             src="https://maps.google.com/maps?q=Kolte+Patil+Life+Republic+Marunji+Hinjawadi+Pune&t=&z=14&ie=UTF8&iwloc=&output=embed"
@@ -843,13 +904,13 @@
                         </iframe>
                         <div class="absolute inset-0 bg-espresso-950/10 group-hover:bg-espresso-950/25 transition-colors flex items-end justify-end p-3">
                             <span class="px-3 py-1.5 rounded-full bg-espresso-950/90 backdrop-blur-md text-champagne-300 text-[10px] font-bold uppercase tracking-wider shadow-lg flex items-center gap-1.5 group-hover:scale-105 transition-transform">
-                                <i class="fa-solid fa-expand"></i>
-                                <span>Expand Map</span>
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Get Exact Location</span>
                             </span>
                         </div>
                     </div>
                     <div class="p-3 sm:p-4 bg-ivory-50 flex items-center justify-between text-[11px] sm:text-xs">
-                        <button onclick="openMapModal()" class="font-semibold text-espresso-900 hover:text-champagne-700 cursor-pointer text-left">
+                        <button onclick="openEnquiryModal('Get Exact Google Maps Pin & Free Site Visit Cab')" class="font-semibold text-espresso-900 hover:text-champagne-700 cursor-pointer text-left">
                             <i class="fa-solid fa-location-dot text-champagne-600 mr-1"></i>Marunji – Hinjawadi
                         </button>
                         <button onclick="openEnquiryModal('Book Complimentary Cab Pick-Up for Life Republic Site Visit')" class="text-champagne-700 font-bold hover:underline cursor-pointer">
@@ -865,7 +926,7 @@
     <!-- 10. DEVELOPER LEGACY SECTION                                          -->
     <!-- ===================================================================== -->
     <section id="developer" class="reveal-section py-7 sm:py-20 bg-ivory-50 border-b border-ivory-200">
-        <div class="max-w-5xl mx-auto px-3 sm:px-8 text-center space-y-2.5 sm:space-y-5">
+        <div class="max-w-5xl mx-auto px-3.5 sm:px-8 text-center space-y-2.5 sm:space-y-5">
             <div class="text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-champagne-600">
                 NSE: KOLTEPATIL &bull; BSE: 532924
             </div>
@@ -887,7 +948,7 @@
     <!-- 11. SPLIT DARK-ESPRESSO & IVORY "BOOK FOR A CALLBACK" (WEB3FORMS)     -->
     <!-- ===================================================================== -->
     <section id="contact" class="reveal-section py-7 sm:py-24 bg-ivory-100/70">
-        <div class="max-w-6xl mx-auto px-3 sm:px-8">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-8">
             <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-ivory-200 grid grid-cols-1 lg:grid-cols-12">
                 <div class="lg:col-span-5 bg-espresso-950 text-white p-5 sm:p-12 flex flex-col justify-between space-y-4 sm:space-y-8">
                     <div class="space-y-2 sm:space-y-4">
@@ -982,10 +1043,6 @@
                         </button>
                     </form>
 
-                    <div id="callbackSuccess" class="hidden mt-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                        <div class="font-bold text-emerald-700"><i class="fa-solid fa-circle-check mr-1.5"></i>Enquiry Sent to Advisory Desk!</div>
-                        <p id="callbackSuccessText" class="mt-1 text-[11px]"></p>
-                    </div>
                     <div id="callbackErrorBox" class="hidden mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-700 font-semibold"></div>
                 </div>
             </div>
@@ -995,10 +1052,11 @@
     <!-- ===================================================================== -->
     <!-- 12. DARK ESPRESSO FOOTER & MAHARERA STATUTORY DISCLOSURE              -->
     <!-- ===================================================================== -->
-    <footer class="bg-espresso-950 text-ivory-200/75 pt-8 pb-20 sm:pt-14 sm:pb-28 px-4 sm:px-8 border-t border-white/10">
+    <footer class="bg-espresso-950 text-ivory-200/75 pt-8 pb-24 sm:pt-14 sm:pb-28 px-4 sm:px-8 border-t border-white/10">
         <div class="max-w-6xl mx-auto space-y-4 text-center">
             <div class="text-[10.5px] sm:text-xs space-y-1">
                 <div><strong class="text-white">Promoter:</strong> Kolte-Patil Developers Limited (CIN: L45200PN1991PLC129428)</div>
+                <div><strong class="text-white">Authorized Channel Partner:</strong> Bigblock Infraworld Private Limited &bull; <strong class="text-champagne-300">RERA Reg. No.: A52100042417</strong></div>
                 <div><strong class="text-white">Corporate Office:</strong> 8th Floor, City Bay, Dhole Patil Road, Pune – 411001 &bull; <strong class="text-white">Desk:</strong> <a href="tel:+918888825174" class="text-champagne-300 font-bold">+91 88888 25174</a></div>
                 <div class="pt-1 text-champagne-300 font-mono text-[9.5px] sm:text-[11px]">
                     MahaRERA Reg: Life Republic (P52100047892) &bull; Canvas Phase 1 (P52100077008) &bull; Atmos &amp; Duet (P52100049120) &bull; Qrious &amp; Universe (P52100050344)
@@ -1013,40 +1071,40 @@
             </p>
 
             <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[10.5px] sm:text-xs">
-                <div>&copy; 2026 Kolte-Patil Developers Limited. All Rights Reserved.</div>
+                <div>&copy; 2026 Bigblock Infraworld Private Limited &amp; Kolte-Patil Developers Limited.</div>
                 <div class="flex items-center gap-2">
                     <span class="px-2.5 py-0.5 rounded bg-white text-espresso-950 font-serif font-bold text-[10px] tracking-wider">KOLTE &bull; PATIL</span>
                     <span class="text-champagne-300 text-[10.5px]">विश्वासाचे प्रतीक</span>
                 </div>
-                <button onclick="openEnquiryModal('Privacy Policy & RERA Compliance Details')" class="hover:text-white cursor-pointer">Privacy Policy</button>
+                <a href="privacy-policy.html" class="text-champagne-300 hover:text-white underline font-semibold">Privacy Policy &amp; Terms</a>
             </div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- 13. COMPACT PERSISTENT BOTTOM DOCK + FLOATING BUTTONS                 -->
+    <!-- 13. CLEAR, SPACIOUS BOTTOM DOCK ("ENQUIRE NOW" + DESKTOP ABOUT TRIGGER) -->
     <!-- ===================================================================== -->
-    <div id="floatingBottomDock" class="fixed bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md">
-        <div class="bg-espresso-950/95 backdrop-blur-md border border-champagne-400/40 rounded-full px-2 py-1 sm:px-3 sm:py-2 shadow-2xl flex items-center justify-between gap-1.5 sm:gap-2">
-            <a href="tel:+918888825174" class="px-2.5 py-1 rounded-full hover:bg-white/10 text-white flex flex-col items-center text-[8px] sm:text-[9px] font-bold uppercase tracking-wider transition-colors">
-                <i class="fa-solid fa-phone text-champagne-300 text-[10px] sm:text-xs mb-0.5"></i>
+    <div id="floatingBottomDock" class="fixed bottom-3.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg transition-all duration-300 lg:translate-y-24 lg:opacity-0 lg:pointer-events-none">
+        <div class="bg-espresso-950/95 backdrop-blur-md border border-champagne-400/50 rounded-full px-4 py-2 sm:px-5 sm:py-2.5 shadow-2xl flex items-center justify-between gap-3 sm:gap-4">
+            <a href="tel:+918888825174" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-white flex flex-col items-center justify-center text-[10px] font-bold uppercase tracking-widest transition-colors shrink-0">
+                <i class="fa-solid fa-phone text-champagne-300 text-sm mb-0.5"></i>
                 <span>Call</span>
             </a>
-            <button onclick="openEnquiryModal('Book Priority Site Visit with Free Cab Pick-Up')" class="btn-shimmer flex-1 py-2 sm:py-3 px-4 sm:px-5 rounded-full bg-champagne-400 hover:bg-champagne-500 text-espresso-950 font-extrabold text-[10px] sm:text-[11px] uppercase tracking-[0.14em] shadow-md cursor-pointer hover:scale-[1.02] transition-all whitespace-nowrap">
-                Book Site Visit
+            <button onclick="openEnquiryModal('Enquire Now – Life Republic Pune')" class="btn-shimmer flex-1 py-3 px-6 rounded-full bg-champagne-400 hover:bg-champagne-500 text-espresso-950 font-extrabold text-xs uppercase tracking-[0.15em] shadow-md cursor-pointer hover:scale-[1.02] transition-all whitespace-nowrap">
+                Enquire Now
             </button>
             <a href="https://wa.me/918888825174?text=Hello%20Kolte-Patil%20Life%20Republic%20Desk%2C%20I%20have%20a%20query." target="_blank" rel="noopener noreferrer"
-               class="px-2.5 py-1 rounded-full hover:bg-white/10 text-white flex flex-col items-center text-[8px] sm:text-[9px] font-bold uppercase tracking-wider transition-colors">
-                <i class="fa-regular fa-comment-dots text-champagne-300 text-[10px] sm:text-xs mb-0.5"></i>
+               class="px-4 py-1.5 rounded-full hover:bg-white/10 text-white flex flex-col items-center justify-center text-[10px] font-bold uppercase tracking-widest transition-colors shrink-0">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-base mb-0.5"></i>
                 <span>Chat</span>
             </a>
         </div>
     </div>
 
-    <div class="fixed bottom-14 sm:bottom-20 lg:bottom-5 right-3 sm:right-4 z-40 flex flex-col items-center gap-2">
+    <div class="fixed bottom-24 sm:bottom-24 lg:bottom-5 right-3.5 sm:right-4 z-40 flex flex-col items-center gap-2.5">
         <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top"
-                class="float-bob w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-champagne-400/95 hover:bg-champagne-500 text-espresso-950 shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-all">
-            <i class="fa-solid fa-arrow-up text-[10px] sm:text-xs"></i>
+                class="float-bob w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-champagne-400/95 hover:bg-champagne-500 text-espresso-950 shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-all">
+            <i class="fa-solid fa-arrow-up text-xs"></i>
         </button>
         <a href="https://wa.me/918888825174?text=Hello%20Kolte-Patil%20Life%20Republic%20Desk%2C%20please%20share%20details." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
            class="hidden lg:flex w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl items-center justify-center text-2xl transition-transform hover:scale-110">
@@ -1055,7 +1113,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 14. LUXURY ENQUIRY MODAL (CONNECTED TO WEB3FORMS)                     -->
+    <!-- 14. LUXURY ENQUIRY & WELCOME POPUP MODAL                              -->
     <!-- ===================================================================== -->
     <div id="enquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-espresso-950/85 backdrop-blur-sm">
         <div class="mobile-drawer-open bg-ivory-50 rounded-2xl sm:rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-champagne-400">
@@ -1070,6 +1128,12 @@
             </div>
 
             <div class="p-4 sm:p-6">
+                <!-- Protected Notice Banner -->
+                <div id="modalNoticeBanner" class="hidden mb-3 p-3 rounded-xl bg-amber-50 border border-champagne-400/60 text-[11px] text-espresso-900 flex items-start gap-2.5">
+                    <i class="fa-solid fa-lock text-champagne-600 mt-0.5 shrink-0"></i>
+                    <span id="modalNoticeText" class="font-medium leading-snug"></span>
+                </div>
+
                 <form id="modalForm" onsubmit="handleModalSubmit(event)" class="space-y-2.5 sm:space-y-3">
                     <input type="hidden" name="from_name" value="Kolte-Patil Pune Microsite">
                     <div>
@@ -1088,66 +1152,20 @@
                         <label class="block text-[10px] sm:text-[11px] font-semibold text-espresso-800/75 mb-1">Email ID *</label>
                         <input type="email" name="email" required placeholder="you@example.com" class="w-full px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-white border border-ivory-300 text-xs font-medium focus:outline-none focus:border-champagne-500">
                     </div>
+                    <p class="text-[9.5px] text-espresso-800/65 leading-snug">
+                        By submitting, you agree to our <a href="privacy-policy.html" class="text-champagne-700 underline font-semibold">Privacy Policy</a> &amp; authorize Bigblock Infraworld Pvt. Ltd. to contact you.
+                    </p>
                     <button type="submit" id="modalSubmitBtn" class="btn-shimmer w-full py-2.5 sm:py-3.5 rounded-full bg-champagne-400 hover:bg-champagne-500 text-espresso-950 font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.15em] shadow-md cursor-pointer transition-all mt-1">
                         Submit &amp; Unlock Instant Access
                     </button>
                     <p id="modalErrorMsg" class="hidden text-[11px] text-rose-600 font-semibold text-center"></p>
                 </form>
-
-                <div id="modalSuccess" class="hidden text-center py-4 space-y-2">
-                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-base">
-                        <i class="fa-solid fa-circle-check"></i>
-                    </div>
-                    <h4 class="font-serif text-xl font-bold text-espresso-900">Thank You!</h4>
-                    <p id="modalSuccessMsg" class="text-xs text-espresso-800/75 leading-relaxed"></p>
-                    <div id="modalRef" class="inline-block px-3.5 py-1 rounded-full bg-ivory-200 text-espresso-900 font-mono text-xs font-bold"></div>
-                    <button onclick="closeEnquiryModal()" class="w-full mt-2 py-2.5 rounded-full bg-espresso-950 text-white text-xs font-bold uppercase tracking-wider cursor-pointer">
-                        Continue Exploring
-                    </button>
-                </div>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 15. FULLSCREEN GOOGLE MAP POPUP MODAL                                 -->
-    <!-- ===================================================================== -->
-    <div id="mapModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-espresso-950/90 backdrop-blur-md" onclick="closeMapModal()">
-        <div class="mobile-drawer-open bg-ivory-50 rounded-2xl sm:rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-champagne-400" onclick="event.stopPropagation()">
-            <div class="bg-espresso-950 text-white px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between">
-                <div>
-                    <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-champagne-300">Google Maps Navigation</span>
-                    <h3 class="font-serif text-base sm:text-xl font-semibold">Kolte-Patil Life Republic, Marunji – Hinjawadi, Pune</h3>
-                </div>
-                <button onclick="closeMapModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-champagne-400 hover:text-espresso-950 text-white flex items-center justify-center cursor-pointer transition-colors" aria-label="Close Map">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="h-[60vh] sm:h-[68vh] w-full bg-ivory-100">
-                <iframe
-                    title="Kolte-Patil Life Republic Fullscreen Google Map"
-                    src="https://maps.google.com/maps?q=Kolte+Patil+Life+Republic+Marunji+Hinjawadi+Pune&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    class="w-full h-full border-0">
-                </iframe>
-            </div>
-            <div class="p-3.5 sm:px-6 sm:py-4 bg-ivory-50 border-t border-ivory-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
-                <span class="text-espresso-800/80 font-medium"><i class="fa-solid fa-route text-champagne-600 mr-1.5"></i>5 Mins from Rajiv Gandhi Infotech Park, Phase 1 &amp; 2</span>
-                <div class="flex items-center gap-2">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Kolte+Patil+Life+Republic+Marunji+Hinjawadi+Pune" target="_blank" rel="noopener noreferrer"
-                       class="px-4 py-2 rounded-full bg-espresso-950 text-white font-bold text-[10px] uppercase tracking-wider hover:bg-espresso-800 transition-colors">
-                        Open in Google Maps App <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
-                    </a>
-                    <button onclick="closeMapModal(); openEnquiryModal('Book Complimentary Cab Pick-Up for Life Republic Site Visit');"
-                            class="px-4 py-2 rounded-full bg-champagne-400 text-espresso-950 font-extrabold text-[10px] uppercase tracking-wider cursor-pointer hover:bg-champagne-500 transition-colors">
-                        Free Site Cab
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 16. FULL-RESOLUTION HD LIGHTBOX MODAL                                 -->
+    <!-- 15. FULL-RESOLUTION HD LIGHTBOX MODAL                                 -->
     <!-- ===================================================================== -->
     <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-950/92 backdrop-blur-md" onclick="closeLightbox()">
         <div class="mobile-drawer-open max-w-5xl w-full relative flex flex-col items-center" onclick="event.stopPropagation()">
@@ -1160,11 +1178,11 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 17. JAVASCRIPT: REPEATABLE SCROLL ANIMATIONS, MAP POPUP & WEB3FORMS   -->
+    <!-- 16. JAVASCRIPT: AUTO POPUP, THANK-YOU REDIRECT & WEB3FORMS            -->
     <!-- ===================================================================== -->
     <script>
         // PASTE YOUR WEB3FORMS ACCESS KEY BELOW
-        const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY_HERE';
+        const WEB3FORMS_ACCESS_KEY = '0f4204f3-875e-4fbf-ad92-2824cd9000cd';
 
         async function sendLeadToWeb3Forms(payload) {
             payload.access_key = WEB3FORMS_ACCESS_KEY;
@@ -1177,6 +1195,15 @@
                 body: JSON.stringify(payload)
             });
             return res.json();
+        }
+
+        function redirectToThankYouPage(name, project, ref) {
+            const params = new URLSearchParams({
+                name: name || 'Valued Guest',
+                project: project || 'Kolte-Patil Life Republic Pune',
+                ref: ref || ('KPDL-' + Math.floor(100000 + Math.random() * 900000))
+            });
+            window.location.href = 'thank-you.html?' + params.toString();
         }
 
         const heroData = [
@@ -1264,7 +1291,7 @@
             stepHeroSlide(1);
         }, 4800);
 
-        window.addEventListener('scroll', () => {
+        function updateScrollState() {
             const bar = document.getElementById('topScrollBar');
             if (bar) {
                 const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -1289,7 +1316,21 @@
                 if (brandTitle) brandTitle.className = 'block text-[11px] font-bold uppercase tracking-[0.2em] text-espresso-900 lg:text-white transition-colors';
                 if (brandSub) brandSub.className = 'block text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-[0.16em] text-champagne-600 lg:text-champagne-300 transition-colors';
             }
-        }, { passive: true });
+
+            const dock = document.getElementById('floatingBottomDock');
+            const aboutSec = document.getElementById('about-section');
+            if (dock && aboutSec) {
+                const aboutTop = aboutSec.getBoundingClientRect().top;
+                if (aboutTop <= window.innerHeight * 0.85) {
+                    dock.classList.remove('lg:translate-y-24', 'lg:opacity-0', 'lg:pointer-events-none');
+                } else {
+                    dock.classList.add('lg:translate-y-24', 'lg:opacity-0', 'lg:pointer-events-none');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        window.addEventListener('resize', updateScrollState, { passive: true });
 
         function toggleMobileNav() {
             const drawer = document.getElementById('mobileNavDrawer');
@@ -1332,11 +1373,9 @@
             const ans = parseInt(document.getElementById('captchaAnswer').value, 10);
             const errEl = document.getElementById('captchaError');
             const errBox = document.getElementById('callbackErrorBox');
-            const successBox = document.getElementById('callbackSuccess');
             const btn = document.getElementById('callbackSubmitBtn');
 
             errBox.classList.add('hidden');
-            successBox.classList.add('hidden');
 
             if (ans !== (numA + numB)) {
                 errEl.classList.remove('hidden');
@@ -1349,9 +1388,15 @@
             const email = fd.get('email');
             const phone = fd.get('phone');
             const project = fd.get('project');
+            const ref = 'KPDL-' + Math.floor(100000 + Math.random() * 900000);
 
             btn.disabled = true;
             btn.textContent = 'Sending Request...';
+
+            if (WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
+                redirectToThankYouPage(name, project, ref);
+                return;
+            }
 
             try {
                 const result = await sendLeadToWeb3Forms({
@@ -1361,17 +1406,14 @@
                     email: email,
                     phone: `+91 ${phone}`,
                     project: project,
+                    reference_id: ref,
                     source: 'Callback Section Form'
                 });
 
                 if (result.success) {
-                    document.getElementById('callbackSuccessText').textContent =
-                        `Thank you, ${name}. Your enquiry for ${project} has been emailed to our Pune advisory desk.`;
-                    successBox.classList.remove('hidden');
-                    e.target.reset();
-                    refreshCaptcha();
+                    redirectToThankYouPage(name, project, ref);
                 } else {
-                    errBox.textContent = result.message || 'Submission failed. Please verify your Web3Forms Access Key.';
+                    errBox.textContent = result.message || 'Submission failed. Please try again.';
                     errBox.classList.remove('hidden');
                 }
             } catch (err) {
@@ -1383,11 +1425,23 @@
             }
         }
 
-        function openEnquiryModal(purpose) {
+        function openFloorPlanPopup(title, noticeMsg) {
+            const banner = document.getElementById('modalNoticeBanner');
+            const noticeText = document.getElementById('modalNoticeText');
+            if (banner && noticeText) {
+                noticeText.textContent = noticeMsg;
+                banner.classList.remove('hidden');
+            }
+            openEnquiryModal(title, true);
+        }
+
+        function openEnquiryModal(purpose, keepBanner) {
+            if (!keepBanner) {
+                const banner = document.getElementById('modalNoticeBanner');
+                if (banner) banner.classList.add('hidden');
+            }
             document.getElementById('modalPurpose').value = purpose || 'Download Brochure & Cost Sheet';
             document.getElementById('modalTitle').textContent = purpose || 'Download Brochure & Cost Sheet';
-            document.getElementById('modalForm').classList.remove('hidden');
-            document.getElementById('modalSuccess').classList.add('hidden');
             document.getElementById('modalErrorMsg').classList.add('hidden');
             const modal = document.getElementById('enquiryModal');
             modal.classList.remove('hidden');
@@ -1411,10 +1465,16 @@
             const purpose = fd.get('purpose');
             const btn = document.getElementById('modalSubmitBtn');
             const errMsg = document.getElementById('modalErrorMsg');
+            const ref = 'KPDL-' + Math.floor(100000 + Math.random() * 900000);
 
             errMsg.classList.add('hidden');
             btn.disabled = true;
             btn.textContent = 'Submitting...';
+
+            if (WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
+                redirectToThankYouPage(name, purpose, ref);
+                return;
+            }
 
             try {
                 const result = await sendLeadToWeb3Forms({
@@ -1424,19 +1484,14 @@
                     email: email,
                     phone: phone,
                     purpose: purpose,
+                    reference_id: ref,
                     source: 'Quick Enquiry Modal'
                 });
 
                 if (result.success) {
-                    const ref = 'KPDL-' + Math.floor(100000 + Math.random() * 900000);
-                    document.getElementById('modalForm').classList.add('hidden');
-                    document.getElementById('modalSuccess').classList.remove('hidden');
-                    document.getElementById('modalSuccessMsg').textContent =
-                        `Thank you, ${name}. Your request for "${purpose}" has been emailed to our Pune advisory desk.`;
-                    document.getElementById('modalRef').textContent = `Reference ID: ${ref}`;
-                    e.target.reset();
+                    redirectToThankYouPage(name, purpose, ref);
                 } else {
-                    errMsg.textContent = result.message || 'Please add your valid Web3Forms Access Key in the script.';
+                    errMsg.textContent = result.message || 'Please check your details and try again.';
                     errMsg.classList.remove('hidden');
                 }
             } catch (err) {
@@ -1445,24 +1500,6 @@
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Submit & Unlock Instant Access';
-            }
-        }
-
-        function openMapModal() {
-            const modal = document.getElementById('mapModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            }
-        }
-
-        function closeMapModal() {
-            const modal = document.getElementById('mapModal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.style.overflow = '';
             }
         }
 
@@ -1497,6 +1534,12 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            updateScrollState();
+
+            setTimeout(() => {
+                openEnquiryModal('Download Official Brochure, Floor Plans & Cost Sheet');
+            }, 1200);
+
             document.querySelectorAll('img[data-local]').forEach(img => {
                 const base = img.getAttribute('data-local');
                 const candidates = [base + '.png', base + '.jpg', base + '.jpeg', base + '_2.jpg', base + '_2.png'];
@@ -1541,7 +1584,6 @@
             if (e.key === 'Escape') {
                 closeEnquiryModal();
                 closeLightbox();
-                closeMapModal();
             }
         });
     </script>
