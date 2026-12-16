@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolte-Patil Developers Pune | Life Republic Township &amp; 24K Luxury Microsite</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        /* Official Kolte-Patil Logo Theme: Ink Black, Golden Sunset Yellow & Sunrise Orange */
+                        charcoal: {
+                            950: '#0D1015',
+                            900: '#111827',
+                            800: '#1F2937',
+                            700: '#374151',
+                        },
+                        gold: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            300: '#FDE047',
+                            400: '#FFB800',
+                            500: '#F59E0B',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                        },
+                        sunrise: {
+                            yellow: '#FFE600',
+                            amber: '#FFB800',
+                            orange: '#EA580C',
+                        },
+                        surface: '#FFFEFA',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Hero Slow-Zoom & Card Reveal Animations */
+        @keyframes slowHeroZoom {
+            0% { transform: scale(1.0); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1.0); }
+        }
+        .hero-bg-zoom {
+            animation: slowHeroZoom 22s ease-in-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.45); }
+            70% { box-shadow: 0 0 0 12px rgba(234, 88, 12, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+        }
+        .pulse-cta {
+            animation: pulseRing 2.4s infinite;
+        }
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #scrollProgressBar {
+            transition: width 0.12s ease-out;
+        }
+        /* Blurred Floor Plan Preview Overlay */
+        .floorplan-blur {
+            filter: blur(4px);
+            transition: filter 0.35s ease;
+        }
+        .floorplan-card:hover .floorplan-blur {
+            filter: blur(2px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-charcoal-900 font-sans antialiased selection:bg-sunrise-amber selection:text-charcoal-900 overflow-x-hidden pb-16 lg:pb-0">
+
+    <!-- Top Golden-Orange Scroll Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-amber-100/80 pointer-events-none">
+        <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-sunrise-yellow via-sunrise-amber to-sunrise-orange"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. STICKY TOP MICROSITE HEADER (EXACT KOLTE-PATIL LOGO + QUICK NAV)    -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-sunrise-amber shadow-sm">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- Official Kolte-Patil Brand Emblem -->
+                <a href="#overview" class="flex items-center gap-2.5 shrink-0 group" aria-label="Kolte-Patil Developers Pune">
+                    <div class="bg-white rounded-xl p-0.5 border border-amber-200 shadow-xs group-hover:border-gold-600 transition-colors">
+                        <svg viewBox="0 0 260 198" class="h-12 sm:h-14 w-auto" role="img" aria-label="Kolte-Patil Logo">
+                            <defs>
+                                <linearGradient id="kpSunGradTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFE600"/>
+                                    <stop offset="52%" stop-color="#FFB800"/>
+                                    <stop offset="100%" stop-color="#EA580C"/>
+                                </linearGradient>
+                                <path id="kpMarathiArcTop" d="M 62,76 A 68,68 0 0,1 198,76" fill="none"/>
+                            </defs>
+                            <text fill="#111827" font-size="13.5" font-weight="700" font-family="'Noto Sans Devanagari', sans-serif" letter-spacing="0.6">
+                                <textPath href="#kpMarathiArcTop" startOffset="50%" text-anchor="middle">विश्वासाचे प्रतीक</textPath>
+                            </text>
+                            <path d="M 66,132 A 64,64 0 1,1 194,132" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+                            <circle cx="130" cy="82" r="57" fill="url(#kpSunGradTop)" stroke="#111827" stroke-width="2.2"/>
+                            <path d="M 88,96 L 97,36 M 93,65 L 82,53 M 91,78 L 103,69" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M 171,96 L 163,43 M 166,68 L 178,56 M 168,81 L 156,72" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
+                            <ellipse cx="141" cy="94" rx="26" ry="12" fill="#1F2937"/>
+                            <path d="M 129,94 Q 132,80 137,85 Q 141,77 146,86 Q 150,81 153,94 Z" fill="#FACC15" stroke="#111827" stroke-width="1.6"/>
+                            <path d="M 108,95 Q 141,105 173,95 Q 168,118 141,120 Q 114,118 108,95 Z" fill="#D97706" stroke="#111827" stroke-width="2"/>
+                            <path d="M 114,102 Q 141,110 167,102 M 119,109 Q 141,116 162,109" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M 88,100 C 86,84 95,69 107,64 C 108,56 114,52 120,54 L 126,52 L 122,58 C 125,65 123,76 117,86 C 113,94 103,101 88,100 Z" fill="#FDE047" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M 97,89 C 103,80 111,76 117,78 C 114,87 106,93 97,89 Z" fill="#F59E0B" stroke="#111827" stroke-width="1.6"/>
+                            <circle cx="116" cy="58" r="1.6" fill="#111827"/>
+                            <path d="M 89,98 L 68,118 L 76,123 L 94,102 Z" fill="#FDE047" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>
+                            <rect x="14" y="130" width="232" height="36" rx="7" fill="#FFFFFF" stroke="#111827" stroke-width="3.5"/>
+                            <rect x="19" y="135" width="222" height="26" rx="4" fill="none" stroke="#111827" stroke-width="1.2"/>
+                            <text x="72" y="155" text-anchor="middle" fill="#111827" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="21" letter-spacing="1.5">KOLTE</text>
+                            <circle cx="130" cy="148" r="4.5" fill="#111827"/>
+                            <text x="188" y="155" text-anchor="middle" fill="#111827" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="21" letter-spacing="1.5">PATIL</text>
+                            <text x="130" y="187" text-anchor="middle" fill="#111827" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.2">Creation, not Construction.</text>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block border-l border-amber-200 pl-2.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-charcoal-900">Kolte-Patil Pune</div>
+                        <div class="text-[11px] font-bold text-gold-600">Life Republic &bull; 24K Luxury</div>
+                    </div>
+                </a>
+
+                <!-- Center Microsite Section Anchor Links (Exact Microsite Pattern) -->
+                <nav class="hidden xl:flex items-center gap-5 text-xs font-bold text-charcoal-800">
+                    <a href="#overview" class="hover:text-gold-600 transition-colors py-2">Overview</a>
+                    <a href="#pricing" class="hover:text-gold-600 transition-colors py-2">Price &amp; Carpet Area</a>
+                    <a href="#floor-plans" class="hover:text-gold-600 transition-colors py-2">Site &amp; Floor Plan</a>
+                    <a href="#amenities" class="hover:text-gold-600 transition-colors py-2">Amenities</a>
+                    <a href="#gallery" class="hover:text-gold-600 transition-colors py-2">Gallery</a>
+                    <a href="#location" class="hover:text-gold-600 transition-colors py-2">Location</a>
+                    <a href="#virtual-tour" class="hover:text-gold-600 transition-colors py-2 flex items-center gap-1">
+                        <i class="fa-solid fa-vr-cardboard text-gold-600"></i> Virtual Site Visit
+                    </a>
+                </nav>
+
+                <!-- Right Brochure Download + Helpline CTA -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="tel:18002662233" class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-charcoal-900 hover:bg-amber-100 transition-colors">
+                        <i class="fa-solid fa-phone text-gold-600"></i>
+                        <span>1800-266-2233</span>
+                    </a>
+                    <button onclick="openEnquiryModal('Download Official E-Brochure & Cost Sheet')" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-sunrise-yellow via-sunrise-amber to-sunrise-orange hover:brightness-105 text-charcoal-900 border-2 border-charcoal-900 text-xs font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer transition-all">
+                        <i class="fa-solid fa-file-arrow-down animate-bounce"></i>
+                        <span>Download Brochure</span>
+                    </button>
+                    <button onclick="toggleMobileDrawer()" class="xl:hidden p-2 rounded-xl border border-amber-200 text-charcoal-900 hover:bg-amber-50" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Quick Section Drawer -->
+        <div id="mobileNavDrawer" class="hidden xl:hidden bg-white border-t border-amber-200 px-4 py-3 grid grid-cols-2 gap-2 text-xs font-bold shadow-lg">
+            <a href="#overview" onclick="toggleMobileDrawer()" class="p-2.5 rounded-lg bg-amber-50/70 hover:bg-amber-100">Overview</a>
+            <a href="#pricing" onclick="toggleMobileDrawer()" class="p-2.5 rounded-lg bg-amber-50/70 hover:bg-amber-100">Price &amp; Carpet Area</a>
+            <a href="#floor-plans" onclick="toggleMobileDrawer()" class="p-2.5 rounded-lg bg-amber-50/70 hover:bg-amber-100">Site &amp; Floor Plan</a>
+            <a href="#amenities" onclick="toggleMobileDrawer()" class="p-2.5 rounded-lg bg-amber-50/70 hover:bg-amber-100">Amenities</a>
+            <a href="#gallery" onclick="toggleMobileDrawer()" class="p-2.5 rounded-lg bg-amber-50/70 hover:bg-amber-100">Gallery</a>
+            <a href="#location" onclick="toggleMobileDrawer()" class="p-2.5 rounded-lg bg-amber-50/70 hover:bg-amber-100">Location &amp; RERA</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN 12-COLUMN MICROSITE LAYOUT (9 COLS CONTENT + 3 COLS SIDEBAR)  -->
+    <!-- ===================================================================== -->
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- ================================================================= -->
+        <!-- LEFT 9 COLUMNS: FULL MICROSITE CONTENT                            -->
+        <!-- ================================================================= -->
+        <main class="lg:col-span-9 lg:border-r border-amber-200">
+
+            <!-- A. HERO BANNER WITH FLOATING WHITE/GOLD INFO CARD (EXACT PATTERN) -->
+            <section id="overview" class="relative bg-charcoal-950 overflow-hidden border-b border-amber-200">
+                <!-- Background Slider / Architectural Visual -->
+                <div class="relative h-[540px] sm:h-[600px] lg:h-[620px] overflow-hidden">
+                    <img id="heroSlideImage" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=85"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1600x900/111827/FFE600?text=Kolte-Patil+Life+Republic+Hinjawadi+Pune';"
+                         alt="Kolte-Patil Life Republic Township Hinjawadi Pune"
+                         class="hero-bg-zoom w-full h-full object-cover opacity-85">
+                    <div class="absolute inset-0 bg-gradient-to-r from-charcoal-950/85 via-charcoal-950/35 to-transparent"></div>
+
+                    <!-- Slide Switcher Pills Top-Right -->
+                    <div class="absolute top-4 right-4 z-20 flex items-center gap-1.5 bg-charcoal-950/70 backdrop-blur-md p-1.5 rounded-full border border-white/15">
+                        <button onclick="switchHeroVisual(0)" class="hero-pill px-3 py-1 rounded-full text-[11px] font-bold bg-sunrise-yellow text-charcoal-900 cursor-pointer">Life Republic</button>
+                        <button onclick="switchHeroVisual(1)" class="hero-pill px-3 py-1 rounded-full text-[11px] font-semibold text-white hover:text-sunrise-yellow cursor-pointer">24K Espada</button>
+                        <button onclick="switchHeroVisual(2)" class="hero-pill px-3 py-1 rounded-full text-[11px] font-semibold text-white hover:text-sunrise-yellow cursor-pointer">24K Manor</button>
+                    </div>
+
+                    <!-- FLOATING PROJECT INFO BOX (Signature Microsite Card) -->
+                    <div class="relative z-10 h-full flex items-center px-4 sm:px-8">
+                        <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border-2 border-sunrise-amber max-w-md w-full overflow-hidden">
+                            <!-- Top Status Ribbon -->
+                            <div class="bg-charcoal-900 text-sunrise-yellow text-[11px] font-extrabold uppercase tracking-widest px-4 py-2 text-center">
+                                Booking Open &bull; Limited Period Pre-Launch Offers
+                            </div>
+
+                            <div class="p-5 sm:p-6 space-y-3.5 text-center">
+                                <div>
+                                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 leading-tight">
+                                        Kolte-Patil Life Republic &amp; 24K
+                                    </h1>
+                                    <p class="text-xs font-bold text-gold-700 mt-1">
+                                        By Kolte-Patil Developers Ltd. (NSE: KOLTEPATIL)
+                                    </p>
+                                    <p class="text-xs text-slate-600 mt-0.5 flex items-center justify-center gap-1">
+                                        <i class="fa-solid fa-location-dot text-gold-600"></i>
+                                        <span>Hinjawadi &bull; Balewadi &bull; Pimple Nilakh, Pune</span>
+                                    </p>
+                                </div>
+
+                                <!-- Key Highlight Strip inside Floating Box -->
+                                <div class="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border border-amber-300 rounded-xl p-3 text-left space-y-1.5 text-xs font-semibold text-charcoal-900">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-check text-gold-600"></i>
+                                        <span>400+ Acre Integrated Township &amp; 24K Enclaves</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-check text-gold-600"></i>
+                                        <span>5 Mins from Hinjawadi IT Park &amp; Balewadi High St.</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-check text-gold-600"></i>
+                                        <span>35+ Years Pune Legacy &bull; 3.5-Acre Urban Park</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pricing Callout -->
+                                <div class="pt-1">
+                                    <div class="text-[11px] uppercase tracking-wider font-bold text-slate-500">
+                                        Luxurious 2, 3, 4 BHK &amp; 24K Row Houses
+                                    </div>
+                                    <div class="font-serif text-2xl sm:text-3xl font-extrabold text-charcoal-900 mt-0.5">
+                                        ₹ 79 Lakhs* <span class="text-sm font-sans font-bold text-gold-700">Onwards</span>
+                                    </div>
+                                </div>
+
+                                <!-- Primary CTA -->
+                                <button onclick="openEnquiryModal('Get Instant Callback & Cost Sheet - Life Republic / 24K')" class="pulse-cta w-full py-3 rounded-xl bg-gradient-to-r from-sunrise-yellow via-sunrise-amber to-sunrise-orange hover:brightness-105 text-charcoal-900 border-2 border-charcoal-900 font-extrabold text-xs sm:text-sm shadow-md cursor-pointer transition-all">
+                                    Enquire Now &amp; Get Cost Sheet
+                                </button>
+
+                                <div class="text-[10px] font-mono text-slate-500">
+                                    MahaRERA Reg: P52100047892 | P52100047109 | P52100051284
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- B. ABOUT THE DEVELOPMENT & KEY HIGHLIGHTS -->
+            <section class="reveal-section p-5 sm:p-8 lg:p-10 bg-white border-b border-amber-200">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-gold-800 text-[11px] font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-building-columns"></i> Creation, Not Construction &bull; विश्वासाचे प्रतीक
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900">
+                        Welcome to Kolte-Patil’s Landmark Pune Portfolio
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Guided by over <strong>35+ years of architectural excellence</strong> and more than <strong>2 Crore+ sq. ft. delivered</strong> across Pune, Kolte-Patil Developers presents an unmatched choice of integrated township residences at <strong>Life Republic (Hinjawadi)</strong>, ultra-luxury row houses at <strong>24K Espada</strong>, signature residences at <strong>24K Manor (Pimple Nilakh)</strong>, and high-growth homes across <strong>Balewadi, Wagholi, and Kiwale</strong>.
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Every home is engineered under our <strong>Anti-Fragile Spaces</strong> philosophy—incorporating cross-ventilated layouts, expansive sun-decks, EV-ready parking, 3-tier biometric security, and senior-friendly <strong>anti-skid bathroom tiles</strong> for multi-generational comfort.
+                    </p>
+
+                    <!-- 4 Quick Stat Boxes -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-center">
+                            <div class="font-serif text-xl sm:text-2xl font-bold text-gold-700">400+ Acres</div>
+                            <div class="text-[11px] font-semibold text-charcoal-800 mt-0.5">Township Masterplan</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-center">
+                            <div class="font-serif text-xl sm:text-2xl font-bold text-gold-700">35+ Years</div>
+                            <div class="text-[11px] font-semibold text-charcoal-800 mt-0.5">Trusted Pune Legacy</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-center">
+                            <div class="font-serif text-xl sm:text-2xl font-bold text-gold-700">70%+</div>
+                            <div class="text-[11px] font-semibold text-charcoal-800 mt-0.5">Open Landscaped Greens</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 text-center">
+                            <div class="font-serif text-xl sm:text-2xl font-bold text-gold-700">CRISIL AA-</div>
+                            <div class="text-[11px] font-semibold text-charcoal-800 mt-0.5">Stable Institutional Rating</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="openEnquiryModal('Download Master Brochure - Kolte-Patil Pune')" class="px-5 py-2.5 rounded-xl bg-charcoal-900 hover:bg-gold-600 text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-file-pdf text-sunrise-yellow"></i>
+                            <span>Download Complete Project Brochure</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- C. PRICE & RERA CARPET AREA TABLE (EXACT MICROSITE PRICING TABLE) -->
+            <section id="pricing" class="reveal-section p-5 sm:p-8 lg:p-10 bg-amber-50/40 border-b border-amber-200">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Transparent RERA Schedule</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mt-0.5">
+                            Price &amp; RERA Carpet Area Breakup
+                        </h2>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-500">1 sq.m. = 10.764 sq.ft. | *T&amp;C Apply</span>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border-2 border-amber-200 bg-white shadow-sm">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-charcoal-900 text-white">
+                            <tr>
+                                <th class="px-4 py-3.5 font-bold">Project &amp; Typology</th>
+                                <th class="px-4 py-3.5 font-bold">Locality</th>
+                                <th class="px-4 py-3.5 font-bold">RERA Carpet Area</th>
+                                <th class="px-4 py-3.5 font-bold">Price (All-Inc. Guide)</th>
+                                <th class="px-4 py-3.5 font-bold text-right">Price Breakup</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-amber-100">
+                            <tr class="hover:bg-amber-50/60 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-charcoal-900">Life Republic – 2 BHK Smart</td>
+                                <td class="px-4 py-3.5 text-slate-600">Hinjawadi</td>
+                                <td class="px-4 py-3.5 font-semibold text-charcoal-800">745 – 810 Sq.Ft.</td>
+                                <td class="px-4 py-3.5 font-extrabold text-gold-700">₹ 79 Lakhs*</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button onclick="openEnquiryModal('Price Breakup: Life Republic 2 BHK (Hinjawadi)')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sunrise-yellow to-sunrise-amber text-charcoal-900 border border-charcoal-900 font-bold text-xs cursor-pointer hover:brightness-105">
+                                        Price Breakup
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/60 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-charcoal-900">Life Republic – 3 BHK Comfort</td>
+                                <td class="px-4 py-3.5 text-slate-600">Hinjawadi</td>
+                                <td class="px-4 py-3.5 font-semibold text-charcoal-800">1,020 – 1,140 Sq.Ft.</td>
+                                <td class="px-4 py-3.5 font-extrabold text-gold-700">₹ 1.08 Cr*</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button onclick="openEnquiryModal('Price Breakup: Life Republic 3 BHK (Hinjawadi)')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sunrise-yellow to-sunrise-amber text-charcoal-900 border border-charcoal-900 font-bold text-xs cursor-pointer hover:brightness-105">
+                                        Price Breakup
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/60 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-charcoal-900">The Reserve – 3 &amp; 4 BHK Luxe</td>
+                                <td class="px-4 py-3.5 text-slate-600">Balewadi</td>
+                                <td class="px-4 py-3.5 font-semibold text-charcoal-800">1,180 – 1,690 Sq.Ft.</td>
+                                <td class="px-4 py-3.5 font-extrabold text-gold-700">₹ 2.10 Cr*</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button onclick="openEnquiryModal('Price Breakup: The Reserve (Balewadi)')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sunrise-yellow to-sunrise-amber text-charcoal-900 border border-charcoal-900 font-bold text-xs cursor-pointer hover:brightness-105">
+                                        Price Breakup
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/60 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-charcoal-900">24K Manor – Signature 3 BHK</td>
+                                <td class="px-4 py-3.5 text-slate-600">Pimple Nilakh</td>
+                                <td class="px-4 py-3.5 font-semibold text-charcoal-800">1,290 – 1,540 Sq.Ft.</td>
+                                <td class="px-4 py-3.5 font-extrabold text-gold-700">₹ 2.15 Cr*</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button onclick="openEnquiryModal('Price Breakup: 24K Manor (Pimple Nilakh)')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sunrise-yellow to-sunrise-amber text-charcoal-900 border border-charcoal-900 font-bold text-xs cursor-pointer hover:brightness-105">
+                                        Price Breakup
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/60 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-charcoal-900">24K Espada – 4 &amp; 5 Bed Row Houses</td>
+                                <td class="px-4 py-3.5 text-slate-600">Hinjawadi</td>
+                                <td class="px-4 py-3.5 font-semibold text-charcoal-800">2,350 – 3,120 Sq.Ft.</td>
+                                <td class="px-4 py-3.5 font-extrabold text-gold-700">₹ 3.45 Cr*</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button onclick="openEnquiryModal('Price Breakup: 24K Espada Row Houses (Hinjawadi)')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sunrise-yellow to-sunrise-amber text-charcoal-900 border border-charcoal-900 font-bold text-xs cursor-pointer hover:brightness-105">
+                                        Price Breakup
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/60 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-charcoal-900">The Winds &amp; Springshire – 2/3 BHK</td>
+                                <td class="px-4 py-3.5 text-slate-600">Wagholi</td>
+                                <td class="px-4 py-3.5 font-semibold text-charcoal-800">720 – 1,095 Sq.Ft.</td>
+                                <td class="px-4 py-3.5 font-extrabold text-gold-700">₹ 69 Lakhs*</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button onclick="openEnquiryModal('Price Breakup: The Winds & Springshire (Wagholi)')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sunrise-yellow to-sunrise-amber text-charcoal-900 border border-charcoal-900 font-bold text-xs cursor-pointer hover:brightness-105">
+                                        Price Breakup
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-amber-50/60 transition-colors">
+                                <td class="px-4 py-3.5 font-bold text-charcoal-900">Little Earth – Ready 2 &amp; 3 BHK</td>
+                                <td class="px-4 py-3.5 text-slate-600">Kiwale</td>
+                                <td class="px-4 py-3.5 font-semibold text-charcoal-800">710 – 1,115 Sq.Ft.</td>
+                                <td class="px-4 py-3.5 font-extrabold text-gold-700">₹ 66 Lakhs*</td>
+                                <td class="px-4 py-3.5 text-right">
+                                    <button onclick="openEnquiryModal('Price Breakup: Little Earth Ready Homes (Kiwale)')" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sunrise-yellow to-sunrise-amber text-charcoal-900 border border-charcoal-900 font-bold text-xs cursor-pointer hover:brightness-105">
+                                        Price Breakup
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- D. SITE & FLOOR PLAN SECTION (BLURRED PREVIEW + ENQUIRE OVERLAY) -->
+            <section id="floor-plans" class="reveal-section p-5 sm:p-8 lg:p-10 bg-white border-b border-amber-200">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Architectural Layouts</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mt-0.5">
+                        Master Site Plan &amp; Unit Floor Plans
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Click on any layout below to unlock high-resolution RERA-approved dimension plans and tower orientations.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Master Plan Card -->
+                    <div onclick="openEnquiryModal('Request Master Site Plan PDF')" class="floorplan-card group relative rounded-2xl overflow-hidden border-2 border-amber-200 hover:border-gold-600 bg-amber-50 cursor-pointer shadow-sm">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/700x450/FFFBEB/111827?text=Township+Master+Layout';"
+                                 alt="Township Master Plan" class="floorplan-blur w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-charcoal-900/45 flex items-center justify-center p-3">
+                                <span class="px-3.5 py-2 rounded-xl bg-white/95 text-charcoal-900 font-extrabold text-xs shadow-lg group-hover:bg-sunrise-yellow transition-colors">
+                                    Enquire Now
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-charcoal-900 text-white text-center text-xs font-bold">
+                            400-Acre Master Site Plan
+                        </div>
+                    </div>
+
+                    <!-- 2 BHK Floor Plan -->
+                    <div onclick="openEnquiryModal('Request 2 BHK Floor Plan PDF')" class="floorplan-card group relative rounded-2xl overflow-hidden border-2 border-amber-200 hover:border-gold-600 bg-amber-50 cursor-pointer shadow-sm">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=700&q=80"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/700x450/FFFBEB/111827?text=2+BHK+Unit+Floor+Plan';"
+                                 alt="2 BHK Floor Plan" class="floorplan-blur w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-charcoal-900/45 flex items-center justify-center p-3">
+                                <span class="px-3.5 py-2 rounded-xl bg-white/95 text-charcoal-900 font-extrabold text-xs shadow-lg group-hover:bg-sunrise-yellow transition-colors">
+                                    Enquire Now
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-charcoal-900 text-white text-center text-xs font-bold">
+                            2 BHK Smart Floor Plan
+                        </div>
+                    </div>
+
+                    <!-- 3 BHK Floor Plan -->
+                    <div onclick="openEnquiryModal('Request 3 BHK Floor Plan PDF')" class="floorplan-card group relative rounded-2xl overflow-hidden border-2 border-amber-200 hover:border-gold-600 bg-amber-50 cursor-pointer shadow-sm">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=700&q=80"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/700x450/FFFBEB/111827?text=3+BHK+Unit+Floor+Plan';"
+                                 alt="3 BHK Floor Plan" class="floorplan-blur w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-charcoal-900/45 flex items-center justify-center p-3">
+                                <span class="px-3.5 py-2 rounded-xl bg-white/95 text-charcoal-900 font-extrabold text-xs shadow-lg group-hover:bg-sunrise-yellow transition-colors">
+                                    Enquire Now
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-charcoal-900 text-white text-center text-xs font-bold">
+                            3 BHK Luxe Floor Plan
+                        </div>
+                    </div>
+
+                    <!-- 4 BHK / 24K Row House Plan -->
+                    <div onclick="openEnquiryModal('Request 4 BHK & 24K Row House Plan PDF')" class="floorplan-card group relative rounded-2xl overflow-hidden border-2 border-amber-200 hover:border-gold-600 bg-amber-50 cursor-pointer shadow-sm">
+                        <div class="h-44 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/700x450/FFFBEB/111827?text=24K+Villa+Floor+Plan';"
+                                 alt="24K Row House Plan" class="floorplan-blur w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-charcoal-900/45 flex items-center justify-center p-3">
+                                <span class="px-3.5 py-2 rounded-xl bg-white/95 text-charcoal-900 font-extrabold text-xs shadow-lg group-hover:bg-sunrise-yellow transition-colors">
+                                    Enquire Now
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-charcoal-900 text-white text-center text-xs font-bold">
+                            4 BHK &amp; 24K Villa Plan
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- E. LIFESTYLE & TOWNSHIP AMENITIES GRID -->
+            <section id="amenities" class="reveal-section p-5 sm:p-8 lg:p-10 bg-amber-50/40 border-b border-amber-200">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Curated Podium &amp; Club Life</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mt-0.5">
+                            World-Class Amenities &amp; Social Infrastructure
+                        </h2>
+                    </div>
+                    <button onclick="openEnquiryModal('Download Complete Amenities List')" class="px-4 py-2 rounded-xl bg-white border border-amber-300 hover:bg-sunrise-yellow text-charcoal-900 text-xs font-bold cursor-pointer transition-colors">
+                        Download Amenities Brochure
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 text-xs">
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-water-ladder"></i></div>
+                        <span class="font-bold text-charcoal-900">Infinity Lap Pool &amp; Kids Pool</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-tree"></i></div>
+                        <span class="font-bold text-charcoal-900">3.5-Acre Central Urban Park</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span class="font-bold text-charcoal-900">Anisha Global CBSE School</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-dumbbell"></i></div>
+                        <span class="font-bold text-charcoal-900">Designer Clubhouse &amp; Gym</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-futbol"></i></div>
+                        <span class="font-bold text-charcoal-900">Cricket Turf, Tennis &amp; Futsal</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-laptop-house"></i></div>
+                        <span class="font-bold text-charcoal-900">Co-Working Pods &amp; Sky Lounge</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-charging-station"></i></div>
+                        <span class="font-bold text-charcoal-900">EV Charging &amp; Solar Power</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-amber-200 flex items-center gap-3 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-gold-700 flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span class="font-bold text-charcoal-900">3-Tier Biometric &amp; CCTV</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- F. PROJECT GALLERY -->
+            <section id="gallery" class="reveal-section p-5 sm:p-8 lg:p-10 bg-white border-b border-amber-200">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Architectural Showcase</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mt-0.5">
+                        Gallery &amp; Township Glimpses
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <figure class="group relative rounded-2xl overflow-hidden border border-amber-200 h-52 bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/FFFBEB/111827?text=24K+Espada+Villas';"
+                             alt="24K Espada Row Houses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal-950/85 to-transparent p-3 text-white text-xs font-bold">
+                            24K Espada Luxury Row Houses
+                        </figcaption>
+                    </figure>
+                    <figure class="group relative rounded-2xl overflow-hidden border border-amber-200 h-52 bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/FFFBEB/111827?text=Clubhouse+%26+Infinity+Pool';"
+                             alt="Clubhouse & Infinity Pool" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal-950/85 to-transparent p-3 text-white text-xs font-bold">
+                            Podium Clubhouse &amp; Infinity Pool
+                        </figcaption>
+                    </figure>
+                    <figure class="group relative rounded-2xl overflow-hidden border border-amber-200 h-52 bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/FFFBEB/111827?text=24K+Manor+Pimple+Nilakh';"
+                             alt="24K Manor Pimple Nilakh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal-950/85 to-transparent p-3 text-white text-xs font-bold">
+                            24K Manor – Pimple Nilakh Elevation
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- G. LOCATION ADVANTAGE & CONNECTIVITY -->
+            <section id="location" class="reveal-section p-5 sm:p-8 lg:p-10 bg-amber-50/40 border-b border-amber-200">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Strategic Pune Connectivity</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mt-0.5">
+                        Location Advantage &amp; Proximity Landmarks
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Connectivity Timeline List -->
+                    <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
+                            <span class="font-bold text-charcoal-900"><i class="fa-solid fa-building text-gold-600 mr-2"></i>Rajiv Gandhi Infotech Park, Hinjawadi</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-gold-800 font-extrabold text-xs">5 Mins</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
+                            <span class="font-bold text-charcoal-900"><i class="fa-solid fa-road text-gold-600 mr-2"></i>Mumbai-Pune Expressway &amp; NH-48</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-gold-800 font-extrabold text-xs">8 Mins</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
+                            <span class="font-bold text-charcoal-900"><i class="fa-solid fa-utensils text-gold-600 mr-2"></i>Balewadi High Street &amp; Baner</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-gold-800 font-extrabold text-xs">12 Mins</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
+                            <span class="font-bold text-charcoal-900"><i class="fa-solid fa-train-subway text-gold-600 mr-2"></i>Upcoming Pune Metro Line 3 Station</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-gold-800 font-extrabold text-xs">6 Mins</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between">
+                            <span class="font-bold text-charcoal-900"><i class="fa-solid fa-hospital text-gold-600 mr-2"></i>Ruby Hall Clinic &amp; Jupiter Hospital</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-gold-800 font-extrabold text-xs">10 Mins</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Map Visual Card -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden border-2 border-amber-300 bg-white shadow-md">
+                            <div class="relative h-64 bg-amber-100">
+                                <iframe
+                                    title="Kolte-Patil Life Republic Hinjawadi Pune Location Map"
+                                    src="https://www.openstreetmap.org/export/embed.html?bbox=73.7100%2C18.5800%2C73.7750%2C18.6250&amp;layer=mapnik&amp;marker=18.6042%2C73.7425"
+                                    class="w-full h-full border-0">
+                                </iframe>
+                            </div>
+                            <div class="p-3.5 bg-charcoal-900 text-white flex items-center justify-between text-xs">
+                                <span><i class="fa-solid fa-location-dot text-sunrise-yellow mr-1.5"></i>Marunji – Hinjawadi IT Park Road, Pune</span>
+                                <button onclick="openEnquiryModal('Request Google Maps Pin & Cab Pickup')" class="text-sunrise-yellow font-bold hover:underline cursor-pointer">
+                                    Free Cab Pick-up &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- H. VIRTUAL SITE VISIT BANNER (EXACT MICROSITE FEATURE) -->
+            <section id="virtual-tour" class="reveal-section p-5 sm:p-8 lg:p-10 bg-white border-b border-amber-200">
+                <div class="relative rounded-3xl overflow-hidden bg-charcoal-950 text-white border-2 border-sunrise-amber shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80"
+                         onerror="this.style.display='none'"
+                         alt="360 Virtual Site Tour Kolte-Patil Pune"
+                         class="w-full h-64 sm:h-72 object-cover opacity-40">
+                    <div class="absolute inset-0 bg-gradient-to-r from-charcoal-950/90 via-charcoal-950/75 to-orange-950/60 flex flex-col items-center justify-center text-center p-6">
+                        <button onclick="openEnquiryModal('Book Live 360° Virtual Video Walkthrough')" class="w-16 h-16 rounded-full bg-gradient-to-r from-sunrise-yellow to-sunrise-orange text-charcoal-900 flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition-transform cursor-pointer mb-4" aria-label="Start Virtual Site Tour">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </button>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Virtual Site Tour &amp; Live Video Walkthrough</h2>
+                        <p class="text-xs sm:text-sm text-amber-100/90 mt-1.5 max-w-xl">
+                            Experience our sample apartments, 400-acre Life Republic township aerial tour, and 24K row houses live from anywhere in the world with our Pune sales advisor.
+                        </p>
+                        <button onclick="openEnquiryModal('Book Live 360° Virtual Video Walkthrough')" class="mt-4 px-5 py-2.5 rounded-xl bg-sunrise-yellow hover:bg-sunrise-amber text-charcoal-900 font-extrabold text-xs cursor-pointer transition-colors">
+                            Schedule Live Video Tour
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- I. ABOUT DEVELOPER & MAHARERA STATUTORY DISCLOSURE FOOTER -->
+            <footer class="p-6 sm:p-10 bg-charcoal-950 text-slate-300 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                    <div class="flex items-center gap-3.5">
+                        <div class="bg-white rounded-xl p-1">
+                            <svg viewBox="0 0 260 198" class="h-12 w-auto" role="img" aria-label="Kolte-Patil Official Logo">
+                                <defs>
+                                    <linearGradient id="kpSunGradFoot" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#FFE600"/>
+                                        <stop offset="52%" stop-color="#FFB800"/>
+                                        <stop offset="100%" stop-color="#EA580C"/>
+                                    </linearGradient>
+                                    <path id="kpMarathiArcFoot" d="M 62,76 A 68,68 0 0,1 198,76" fill="none"/>
+                                </defs>
+                                <text fill="#111827" font-size="13.5" font-weight="700" font-family="'Noto Sans Devanagari', sans-serif" letter-spacing="0.6">
+                                    <textPath href="#kpMarathiArcFoot" startOffset="50%" text-anchor="middle">विश्वासाचे प्रतीक</textPath>
+                                </text>
+                                <path d="M 66,132 A 64,64 0 1,1 194,132" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>
+                                <circle cx="130" cy="82" r="57" fill="url(#kpSunGradFoot)" stroke="#111827" stroke-width="2.2"/>
+                                <rect x="14" y="130" width="232" height="36" rx="7" fill="#FFFFFF" stroke="#111827" stroke-width="3.5"/>
+                                <text x="72" y="155" text-anchor="middle" fill="#111827" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="21" letter-spacing="1.5">KOLTE</text>
+                                <circle cx="130" cy="148" r="4.5" fill="#111827"/>
+                                <text x="188" y="155" text-anchor="middle" fill="#111827" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="21" letter-spacing="1.5">PATIL</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-serif text-lg font-bold text-white">About Kolte-Patil Developers Ltd.</div>
+                            <div class="text-xs text-sunrise-yellow">Creation, not Construction. &bull; Est. 1991 in Pune</div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-400">
+                        <div><strong class="text-white">Corporate Office:</strong> 8th Floor, City Bay, Dhole Patil Road, Pune – 411001</div>
+                        <div><strong class="text-white">Sales Helpline:</strong> <a href="tel:18002662233" class="text-sunrise-yellow font-bold">1800-266-2233</a> | <a href="tel:+912067429200" class="hover:underline">+91 20 6742 9200</a></div>
+                    </div>
+                </div>
+
+                <!-- MahaRERA Statutory Disclosure -->
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 text-[11px] text-slate-400 space-y-2 leading-relaxed">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-sunrise-yellow uppercase tracking-wider">
+                            <i class="fa-solid fa-shield-halved mr-1"></i> MahaRERA Statutory Disclosure
+                        </span>
+                        <a href="https://maharera.maharashtra.gov.in" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">
+                            Verify at maharera.maharashtra.gov.in <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                        </a>
+                    </div>
+                    <p>
+                        <strong class="text-white">Promoter:</strong> Kolte-Patil Developers Limited (CIN: L45200PN1991PLC129428). MahaRERA Registration Numbers:
+                        <span class="font-mono text-slate-300">Life Republic (P52100047892) &bull; 24K Espada (P52100047109) &bull; 24K Manor (P52100051284) &bull; The Reserve (P52100054892) &bull; The Winds (P52100055318) &bull; Springshire (P52100034912) &bull; Little Earth (P52100033814) &bull; Atmos &amp; Duet (P52100049120) &bull; Canvas, Echoes &amp; Qrious (P52100050344)</span>.
+                    </p>
+                    <p class="text-[10px] text-slate-500">
+                        *Disclaimer: The content, artistic renders, and indicative prices on this portal are for general information purposes only and do not constitute an offer to sell. Carpet areas are as defined under RERA Section 2(k). &copy; 2026 Kolte-Patil Developers Limited.
+                    </p>
+                </div>
+            </footer>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- RIGHT 3 COLUMNS: STICKY LEAD CAPTURE SIDEBAR (EXACT MICROSITE UI) -->
+        <!-- ================================================================= -->
+        <aside class="lg:col-span-3 bg-white">
+            <div class="sticky top-20 p-4 sm:p-5 space-y-4">
+                <!-- Top Action Strip (Pre-Register + Call Helpline) -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openEnquiryModal('Pre-Register for Priority EOI Benefits')" class="py-2.5 px-2 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-sunrise-yellow text-[11px] font-extrabold text-center cursor-pointer transition-colors">
+                        Pre-Register
+                    </button>
+                    <a href="tel:18002662233" class="py-2.5 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-charcoal-900 text-[11px] font-extrabold text-center flex items-center justify-center gap-1 transition-colors">
+                        <i class="fa-solid fa-phone text-gold-700"></i> 1800-266-2233
+                    </a>
+                </div>
+
+                <!-- Main Sidebar Enquiry Form Card -->
+                <div class="rounded-2xl border-2 border-sunrise-amber bg-gradient-to-b from-amber-50/70 to-white p-4 sm:p-5 shadow-lg">
+                    <div class="text-center mb-3.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-charcoal-900 text-sunrise-yellow text-[10px] font-extrabold uppercase tracking-wider">
+                            Instant Callback
+                        </span>
+                        <h3 class="font-serif text-lg font-bold text-charcoal-900 mt-1">
+                            Get The Best Quote
+                        </h3>
+                        <p class="text-[11px] text-slate-600">Register for Cost Sheet &amp; Free Site Pick-Up</p>
+                    </div>
+
+                    <form id="sidebarLeadForm" onsubmit="handleSidebarSubmit(event)" class="space-y-3">
+                        <div>
+                            <input type="text" name="name" required placeholder="Your Full Name *" class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-300 text-xs font-medium text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        </div>
+                        <div>
+                            <input type="tel" name="phone" required placeholder="Mobile Number (+91) *" class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-300 text-xs font-medium text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        </div>
+                        <div>
+                            <input type="email" name="email" placeholder="Email Address (Optional)" class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-300 text-xs font-medium text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        </div>
+                        <div>
+                            <select name="project" class="w-full px-3 py-2.5 rounded-xl bg-white border border-amber-300 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                <option value="Life Republic (Hinjawadi)">Life Republic (Hinjawadi)</option>
+                                <option value="24K Espada (Hinjawadi)">24K Espada Row Houses</option>
+                                <option value="The Reserve (Balewadi)">The Reserve (Balewadi)</option>
+                                <option value="24K Manor (Pimple Nilakh)">24K Manor (Pimple Nilakh)</option>
+                                <option value="The Winds & Springshire (Wagholi)">The Winds &amp; Springshire (Wagholi)</option>
+                                <option value="Little Earth (Kiwale)">Little Earth (Kiwale)</option>
+                            </select>
+                        </div>
+
+                        <label class="flex items-start gap-2 text-[10px] text-slate-500 leading-tight cursor-pointer">
+                            <input type="checkbox" checked required class="mt-0.5 accent-gold-600">
+                            <span>I authorize Kolte-Patil Developers &amp; its representatives to contact me via Call, SMS, WhatsApp or Email.</span>
+                        </label>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sunrise-yellow via-sunrise-amber to-sunrise-orange hover:brightness-105 text-charcoal-900 border-2 border-charcoal-900 font-extrabold text-xs shadow-md cursor-pointer transition-all">
+                            Get Instant Call Back
+                        </button>
+                    </form>
+
+                    <div id="sidebarSuccessBox" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs text-emerald-900 space-y-1">
+                        <div class="font-bold text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i> Request Registered!</div>
+                        <p id="sidebarSuccessMsg" class="text-[11px]"></p>
+                    </div>
+                </div>
+
+                <!-- 3 Microsite Assurance Badges -->
+                <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-3 text-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-charcoal-900 text-sunrise-yellow flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-charcoal-900">Instant Call Back</div>
+                            <div class="text-[11px] text-slate-500">Direct Pune Sales Desk Response</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-charcoal-900 text-sunrise-yellow flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-charcoal-900">Free Site Visit Pick-Up</div>
+                            <div class="text-[11px] text-slate-500">Complimentary Cab Across Pune</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-charcoal-900 text-sunrise-yellow flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-charcoal-900">Unmatched Developer Price</div>
+                            <div class="text-[11px] text-slate-500">Zero Brokerage &bull; Direct Inventory</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Direct Desk CTA -->
+                <a href="https://wa.me/912067429200?text=Hello%20Kolte-Patil%20Pune%20Desk%2C%20please%20share%20the%20brochure%20and%20cost%20sheet." target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Chat on WhatsApp Desk</span>
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MOBILE STICKY BOTTOM ACTION BAR (CALL / ENQUIRE / WHATSAPP)          -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-charcoal-950 border-t-2 border-sunrise-amber grid grid-cols-3 text-xs font-bold">
+        <a href="tel:18002662233" class="py-3 text-white flex items-center justify-center gap-1.5 border-r border-white/10">
+            <i class="fa-solid fa-phone text-sunrise-yellow"></i> Call
+        </a>
+        <button onclick="openEnquiryModal('Mobile Quick Enquiry')" class="py-3 bg-gradient-to-r from-sunrise-yellow to-sunrise-orange text-charcoal-900 font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-envelope"></i> Enquire
+        </button>
+        <a href="https://wa.me/912067429200?text=Hello%20Kolte-Patil%20Pune%20Desk%2C%20I%20would%20like%20project%20details." target="_blank" rel="noopener noreferrer" class="py-3 text-emerald-400 flex items-center justify-center gap-1.5 border-l border-white/10">
+            <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp
+        </a>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. POPUP ENQUIRY / COST SHEET / FLOOR PLAN MODAL                      -->
+    <!-- ===================================================================== -->
+    <div id="enquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-950/85 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-sunrise-amber">
+            <div class="bg-charcoal-900 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-sunrise-yellow">Kolte-Patil Official Sales Desk</span>
+                    <h3 id="modalHeadingText" class="font-serif text-lg font-bold mt-0.5">Download Brochure &amp; Cost Sheet</h3>
+                </div>
+                <button onclick="closeEnquiryModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-sunrise-yellow hover:text-charcoal-900 text-white flex items-center justify-center cursor-pointer transition-colors" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <form id="modalLeadForm" onsubmit="handleModalSubmit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Enquiry Purpose</label>
+                        <input type="text" id="modalPurposeInput" name="purpose" readonly class="w-full px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-charcoal-900">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Full Name *</label>
+                        <input type="text" name="name" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Mobile Number *</label>
+                        <input type="tel" name="phone" required placeholder="+91 98220 XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Email ID *</label>
+                        <input type="email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-500">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sunrise-yellow via-sunrise-amber to-sunrise-orange hover:brightness-105 text-charcoal-900 border-2 border-charcoal-900 font-extrabold text-xs sm:text-sm shadow-md cursor-pointer transition-all">
+                        Submit &amp; Unlock Instant Access
+                    </button>
+                </form>
+
+                <div id="modalSuccessView" class="hidden text-center py-4 space-y-2.5">
+                    <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-charcoal-900">Thank You!</h4>
+                    <p id="modalSuccessText" class="text-xs text-slate-600 leading-relaxed"></p>
+                    <div id="modalRefBadge" class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-gold-800 font-mono text-xs font-bold"></div>
+                    <button onclick="closeEnquiryModal()" class="w-full mt-2 py-2.5 rounded-xl bg-charcoal-900 text-white text-xs font-bold cursor-pointer">
+                        Continue Exploring
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. JAVASCRIPT INTERACTIVITY                                           -->
+    <!-- ===================================================================== -->
+    <script>
+        const heroSlides = [
+            'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=85',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
+            'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85'
+        ];
+
+        function switchHeroVisual(idx) {
+            const img = document.getElementById('heroSlideImage');
+            if (img && heroSlides[idx]) {
+                img.src = heroSlides[idx];
+            }
+            document.querySelectorAll('.hero-pill').forEach((btn, i) => {
+                btn.className = i === idx
+                    ? 'hero-pill px-3 py-1 rounded-full text-[11px] font-bold bg-sunrise-yellow text-charcoal-900 cursor-pointer'
+                    : 'hero-pill px-3 py-1 rounded-full text-[11px] font-semibold text-white hover:text-sunrise-yellow cursor-pointer';
+            });
+        }
+
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        }
+
+        function openEnquiryModal(purposeLabel) {
+            const modal = document.getElementById('enquiryModal');
+            const purposeInput = document.getElementById('modalPurposeInput');
+            const heading = document.getElementById('modalHeadingText');
+            const form = document.getElementById('modalLeadForm');
+            const success = document.getElementById('modalSuccessView');
+
+            if (purposeInput) purposeInput.value = purposeLabel || 'Official Brochure & Cost Sheet';
+            if (heading) heading.textContent = purposeLabel || 'Download Brochure & Cost Sheet';
+            if (form) form.classList.remove('hidden');
+            if (success) success.classList.add('hidden');
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeEnquiryModal() {
+            const modal = document.getElementById('enquiryModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function handleModalSubmit(event) {
+            event.preventDefault();
+            const fd = new FormData(event.target);
+            const name = fd.get('name');
+            const purpose = fd.get('purpose');
+            const ref = 'KPDL-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('modalLeadForm').classList.add('hidden');
+            document.getElementById('modalSuccessView').classList.remove('hidden');
+            document.getElementById('modalSuccessText').textContent =
+                `Thank you, ${name}. Your request for "${purpose}" has been assigned to our senior Pune sales specialist.`;
+            document.getElementById('modalRefBadge').textContent = `Reference ID: ${ref}`;
+        }
+
+        function handleSidebarSubmit(event) {
+            event.preventDefault();
+            const fd = new FormData(event.target);
+            const name = fd.get('name');
+            const project = fd.get('project');
+            const box = document.getElementById('sidebarSuccessBox');
+            const msg = document.getElementById('sidebarSuccessMsg');
+
+            if (msg) {
+                msg.textContent = `Thank you ${name}! Our advisor for ${project} will call you within 15 minutes.`;
+            }
+            if (box) box.classList.remove('hidden');
+            event.target.reset();
+        }
+
+        // Scroll Progress Bar & Section Reveal Observer
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('scrollProgressBar');
+            if (!bar) return;
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            bar.style.width = pct + '%';
+        }, { passive: true });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.reveal-section');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                sections.forEach(sec => observer.observe(sec));
+            } else {
+                sections.forEach(sec => sec.classList.add('is-visible'));
+            }
+
+            const modal = document.getElementById('enquiryModal');
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeEnquiryModal();
+                });
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeEnquiryModal();
+        });
+    </script>
+</body>
+</html>
