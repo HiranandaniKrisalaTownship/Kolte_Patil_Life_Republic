@@ -1553,7 +1553,7 @@
 
             setTimeout(() => {
                 openEnquiryModal('Download Official Brochure, Floor Plans & Cost Sheet');
-            }, 1200);
+            }, 10000);
 
             document.querySelectorAll('img[data-local]').forEach(img => {
                 const base = img.getAttribute('data-local');
@@ -1569,7 +1569,7 @@
                         }
                     } else {
                         img.onerror = null;
-                        img.src = 'https://placehold.co/1200x800/F9F5EC/1D1812?text=' + encodeURIComponent(base);
+                        img.src = 'https://placehold.co/10000x800/F9F5EC/1D1812?text=' + encodeURIComponent(base);
                     }
                 };
             });
