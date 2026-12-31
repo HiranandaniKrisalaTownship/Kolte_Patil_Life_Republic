@@ -17,7 +17,7 @@ if (!$data || empty($data['phone'])) {
 }
 
 // Replace with your exact API-Key from the Leadrat Excel sheet (Header row)
-$apiKey = 'PASTE_YOUR_API_KEY_HERE';
+$apiKey = 'NjAxYTE2M2QtODM2Mi00YWJkLWE3MTQtNzNhM2Y1YmEzNzlk';
 $endpoint = 'https://connect.leadrat.com/api/v1/integration/Website';
 
 // Format current IST date & time matching Leadrat Website API: dd-mm-yy & hh:mm:ss
